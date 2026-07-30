@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" lang="en" xml:lang="en">
+<head></head>
+<head>
+<title>Zillow</title>
+<meta http-equiv="content-type" content="text/html; charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="x-apple-disable-message-reformatting" />
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no, url=no" />
+<meta name="color-scheme" content="light dark" />
+<style>
+/* Style Resets */
+html { height: 100%; }
+a { text-decoration: none; /* Necessary for Windows Mail CTAs */ }
+/* Email Client-Specific Hacks */
+u + .body .gpadl08, [class~='x_gpadl08'] { padding-left: 8px !important; }
+u + .body .gmailOnly { display: table !important; }
+.badge .dot { font-size: 18px !important; }
+/* Fonts */
+@font-face {
+font-family: 'Open Sans';
+font-style: normal;
+font-weight: 400;
+src: local('Open Sans Regular'), local('OpenSans-Regular'), url('https://fonts.gstatic.com/s/opensans/v18/mem8YaGs126MiZpBA-UFVZ0bf8pkAg.woff2') format('woff2');
+mso-font-alt: 'Arial';
+}
+@font-face {
+font-family: 'Open Sans';
+font-style: italic;
+font-weight: 400;
+src: local('Open Sans Italic'), local('OpenSans-Italic'), url('https://fonts.gstatic.com/s/opensans/v18/mem6YaGs126MiZpBA-UFUK0Zdc1GAK6b.woff2') format('woff2');
+mso-font-alt: 'Arial';
+}
+@font-face {
+font-family: 'Open Sans';
+font-style: normal;
+font-weight: 700;
+src: local('Open Sans Bold'), local('OpenSans-Bold'), url('https://fonts.gstatic.com/s/opensans/v18/mem5YaGs126MiZpBA-UN7rgOUuhpKKSTjw.woff2') format('woff2');
+src: url('https://fonts.gstatic.com/s/opensans/v18/mem5YaGs126MiZpBA-UNirkOUuhpKKSTjw.woff2') format('woff2');
+mso-font-alt: 'Arial';
+}
+@font-face {
+font-family: 'Open Sans';
+font-style: italic;
+font-weight: 700;
+src: local('Open Sans SemiBold Italic'), local('OpenSans-SemiBoldItalic'), url('https://fonts.gstatic.com/s/opensans/v18/memnYaGs126MiZpBA-UFUKXGUdhrIqOxjaPX.woff2') format('woff2');
+mso-font-alt: 'Arial';
+}
+/* Mobile Responsive */
+@media only screen and (max-width: 640px) {
+/* Badge fixes */
+.badge.label { padding: 1px 0 1px 0 !important; }
+.badge .indicatorText { vertical-align: 1px !important; }
+.badge .dot { line-height: 16px !important; }
+.badge.status { padding: 3px 0 2px 0 !important; }
+u + .body .badge i,
+u + .body .badge .dot {
+letter-spacing: 0px !important;
+}
+div > u + .body .badge.label { padding: 2px 4px 1px 4px !important; }
+div > u + .body .badge.status { padding: 3px 4px 1px 4px !important; }
+div > u + .body .badge .dot { font-size: 14px !important; }
+.showDesktopOnly {
+display: none;
+display: none !important;
+}
+.showMobileOnly {
+display: block !important;
+width: auto !important;
+overflow: visible !important;
+float: none !important;
+max-height: inherit !important;
+max-width: inherit !important;
+line-height: auto !important;
+margin-top: 0px !important;
+visibility: inherit !important;
+}
+.stackCellWrap { display: block !important; }
+.borderRadiusTop { border-radius: 4px 4px 0px 0px !important; }
+.borderRadiusNone { border-radius: 0 !important; }
+.font14 { font-size: 14px !important; }
+.font16 { font-size: 16px !important; }
+.font20 { font-size: 20px !important; }
+.hauto { height: auto !important; }
+.h00 { height: 0px !important; }
+.lh13 { line-height: 13px !important; }
+.lh24 { line-height: 24px !important; }
+.mw504 { max-width: 504px !important; }
+.mw600 { max-width: 600px !important; }
+.pad08 { padding: 8px !important; }
+.padb35p { padding-bottom: 35% !important; }
+.tableCell {
+display: table-cell !important;
+vertical-align: top !important;
+}
+.w16 { width: 16px !important; }
+.w100p { width: 100% !important; }
+/* Interactive - Dropdown Gmail Mobile */
+u + .body .expandableSection {
+border-width: 1px !important;
+max-height: 999px !important;
+overflow: visible !important;
+}
+div > u + .body .expandableSection {
+border-width: 0px !important;
+max-height: 0 !important;
+overflow: hidden !important;
+}
+u + .body .arrowRight,
+div > u + .body .arrowDown,
+u + .body #rightDark,
+u + .body #rightLight,
+div > u + .body #downLight {
+display: none !important;
+}
+u + .body .arrowDown,
+div > u + .body .arrowRight,
+u + .body #downLight,
+div > u + .body #rightLight {
+display: block !important;
+}
+}
+/* Interactive - Dropdown Gmail iPad */
+@media only screen and (min-device-width: 768px) and (max-device-width: 1366px) {
+u + .body .expandableSection {
+border-width: 1px !important;
+max-height: 999px !important;
+overflow: visible !important;
+}
+u + .body .arrowRight,
+u + .body #rightDark,
+u + .body #rightLight {
+display: none !important;
+}
+u + .body .arrowDown,
+u + .body #downLight {
+display: block !important;
+}
+}
+/* Hover Effects */
+.ctaPrimary, .ctaSecondary, .ctaTertiary, .ctaTxt,
+.ctaPrimaryInverse, .ctaSecondaryInverse, .ctaTertiaryInverse,
+.imageFade, span {
+transition: 0.3s !important;
+}
+.txtLinkPrimary:hover, .txtLinkFooter:hover {
+text-decoration: none !important;
+}
+.txtLinkSecondary:hover {  text-decoration: underline !important; }
+.ctaPrimary:hover {
+background-color: #0d4599 !important;
+border-color: #0d4599 !important;
+}
+.ctaSecondary:hover {
+background-color: #e0f2ff !important;
+border-color: #0d4599 !important;
+}
+.ctaSecondary:hover span { color: #0d4599 !important; }
+.ctaTertiary:hover { background-color: #f1f1f4 !important; }
+.ctaTxt:hover {
+background-color: #e0f2ff !important;
+border-color: #e0f2ff !important;
+}
+.ctaPrimaryInverse:hover {
+background-color: #f2faff !important;
+border-color: #f2faff !important;
+}
+.ctaPrimaryInverse:hover span { color: #0d4599 !important; }
+.ctaSecondaryInverse:hover span { color: #2a2a33 !important; }
+.ctaSecondaryInverse:hover {
+border-color: #f1f1f4 !important;
+background-color: #f1f1f4 !important;
+}
+</style>
+<style>
+/* Dark Mode */
+[data-ogsc] h1, [data-ogsc] h2, [data-ogsc] h3, [data-ogsc] h4, 
+[data-ogsc] h5, [data-ogsc] p, [data-ogsc] a, [data-ogsc] b,
+[data-ogsc] span, [data-ogsc] small, [data-ogsc] strong,
+[data-ogsc] address, [data-ogsc] .alt {
+color: #fffffe !important;
+}
+[data-ogsc] .txtLinkPrimary, [data-ogsc] .txtLinkSecondary { 
+color: #579dff !important; 
+}
+[data-ogsc] .txtLinkFooter, [data-ogsc] .dmTxtGray400 { 
+color: #a7a6ab !important; 
+}
+[data-ogsc] .dmTxtGray600 { color: #2a2a33 !important; }
+[data-ogsc] .dmTxtPurple300 { color: #b375ff !important; }
+[data-ogsc] .dmTxtRed600 { color: #a3000b !important; }
+[data-ogsc] .dmTxtRed500 { color: #e82b27 !important; }
+[data-ogsc] .dmTxtYellow300 { color: #ffd237 !important; }
+[data-ogsc] .dmTxtBlue200 { color: #E0F2FF !important; }
+[data-ogsc] .dmBgGray700 { background-color: #151516 !important; }
+[data-ogsc] .dmBgGray600 { background-color: #2a2a33 !important; }
+[data-ogsc] .dmBgBlue600 { background-color: #001751 !important; }
+[data-ogsc] .dmBorderGray500 { border-color: #54545a !important; }
+[data-ogsc] .buyDM,
+[data-ogsb] .buyDM {
+color: #D8F4DE !important;
+border-color: #D8F4DE !important;
+}
+[data-ogsb] .ctaPrimary {
+background-color: #579dff !important;
+border-color: #579dff !important;
+}
+[data-ogsc] .ctaPrimary span { color: #2a2a33 !important; }
+[data-ogsc] .ctaPrimary:hover span { color: #fffffe !important; }
+[data-ogsb] .ctaSecondary {
+background-color: transparent !important;
+border-color: #579dff !important;
+}
+[data-ogsb] .ctaSecondary span { color: #579dff !important; }
+[data-ogsc] .ctaSecondary:hover span { color: #006aff !important; }
+[data-ogsc] .ctaSecondary:hover {
+border-color: #006aff !important;
+background-color: #001751 !important;
+}
+[data-ogsb] .ctaTertiary {
+background-color: transparent !important;
+border-color: #fffffe !important;
+}
+[data-ogsc] .ctaTertiary span { color: #fffffe !important; }
+[data-ogsc] .ctaTertiary:hover span { color: #fffffe !important; }
+[data-ogsb] .ctaTertiary:hover {
+background-color: #001751 !important;
+border-color: #fffffe !important;
+}
+[data-ogsc] .ctaTxt span { color: #579dff !important; }
+[data-ogsb] .ctaTxt:hover {
+background-color: #001751 !important;
+border-color: #001751 !important;
+}
+[data-ogsc] .ctaPrimaryInverse span { color: #006aff !important; }
+[data-ogsc] .ctaTertiaryInverse span { color: #2a2a33 !important; }
+[data-ogsc] .iconInverse { filter: saturate(0%) invert(100%) brightness(1.4) !important; }
+[data-ogsc] .imgDark { display: block !important; }
+[data-ogsc] .imgLight {
+display: none;
+display: none !important;
+}
+
+@media (prefers-color-scheme: dark) {
+h1, h2, h3, h4, h5, p, a, b, span, small, strong, address, .alt {
+color: #fffffe !important;
+}
+.txtLinkPrimary, .txtLinkSecondary { color: #579dff !important; }
+.txtLinkFooter, .dmTxtGray400 { color: #a7a6ab !important; }
+.dmTxtGray600 { color: #2a2a33 !important; }
+.dmTxtPurple300 { color: #b375ff !important; }
+.dmTxtRed600 { color: #a3000b !important; }
+.dmTxtRed500 { color: #e82b27 !important; }
+.dmTxtYellow300 { color: #ffd237 !important; }
+.dmTxtBlue200 { color: #E0F2FF !important; }
+.dmBgGray700 { background-color: #151516 !important; }
+.dmBgGray600 { background-color: #2a2a33 !important; }
+.dmBgBlue600 { background-color: #001751 !important; }
+.dmBorderGray500 { border-color: #54545a !important; }
+.buyDM {
+color: #D8F4DE !important;
+border-color: #D8F4DE !important;
+}
+.ctaPrimary {
+background-color: #579dff !important;
+border-color: #579dff !important;
+}
+.ctaPrimary span { color: #2a2a33 !important; }
+.ctaPrimary:hover span { color: #fffffe !important; }
+.ctaSecondary {
+background-color: transparent !important;
+border-color: #579dff !important;
+}
+.ctaSecondary span { color: #579dff !important; }
+.ctaSecondary:hover span { color: #006aff !important; }
+.ctaSecondary:hover {
+border-color: #006aff !important;
+background-color: #001751 !important;
+}
+.ctaTertiary {
+background-color: transparent !important;
+border-color: #fffffe !important;
+}
+.ctaTertiary span { color: #fffffe !important; }
+.ctaTertiary:hover span { color: #fffffe !important; }
+.ctaTertiary:hover {
+background-color: #001751 !important;
+border-color: #fffffe !important;
+}
+.ctaTxt span { color: #579dff !important; }
+.ctaTxt:hover {
+background-color: #001751 !important;
+border-color: #001751 !important;
+}
+.ctaPrimaryInverse span { color: #006aff !important; }
+.ctaTertiaryInverse span { color: #2a2a33 !important; }
+.iconInverse { filter: saturate(0%) invert(100%) brightness(1.4) !important; }
+.imgDark { display: block !important; }
+.imgLight {
+display: none;
+display: none !important;
+}
+}
+/* Interactive - Hoverable Dropdown */
+.arrowRight,
+.expand:hover .arrowDown,
+.expand:hover #downLight,
+#rightLight {
+display: block !important;
+}
+.arrowDown,
+.expand:hover .arrowRight,
+.expand:hover #rightLight,
+#rightDark,
+#downLight {
+display: none !important;
+}
+.expand:hover .txtLinkSecondary {
+text-decoration: underline !important;
+}
+.expandableSection {
+border-width: 0 !important;
+display: block !important;
+max-height: 0 !important;
+overflow: hidden !important;
+position: static !important;
+transition: all 0.5s;
+}
+.expand:hover .expandableSection {
+border-width: 1px !important;
+max-height: 999px !important;
+overflow: visible !important;
+transition: all 0.5s;
+}
+</style>
+<style>
+.& .yahooAolOnly { display: /* table !important */; }
+img { background-color: transparent !important; }
+</style>
+<!--[if mso]>
+<noscript>
+<xml>
+<o:OfficeDocumentSettings>
+<o:AllowPNG />
+<o:PixelsPerInch>96</o:PixelsPerInch>
+</o:OfficeDocumentSettings>
+</xml>
+</noscript>
+<![endif]-->
+</head>
+<body class="body dmBgGray700" style="background-color: #ffffff; padding: 0; margin: 0; text-align: center; width: 100%; height: 100%">
+<div style="color:transparent;visibility:hidden;opacity:0;font-size:0px;border:0;max-height:1px;width:1px;margin:0px;padding:0px;border-width:0px!important;display:none!important;line-height:0px!important;"><img border="0" width="1" height="1" src="https://click.mail.zillow.com/q/LT_VvW7hNrHfEGtwMSrSiA~~/AAAAARA~/jptxbnm9XFkcjfJYDMTkoVYxa0KQSPuzxOIVjwX2hr5gauvL7G2koboEvvjtLpzZoRMNcl9EDsY0XaX-o9okuQ~~" alt=""/></div>
+
+<table role="article" aria-label="Zillow" lang="en" cellpadding="0" cellspacing="0" border="0" style="width: 100%; text-align: center; vertical-align: middle; margin: 0 auto; table-layout: fixed">
+<tr>
+<td align="center" class="dmBgGray700" bgcolor="#ffffff">
+<img src="https://www.zillow.com/app/?tok=d5415460-e23c-487d-8f54-439655855861~X1-REDACTED&service=emailtrackingservice" width="1" height="1" style="display:none;">
+<!--[if !mso]><! -->
+<div style="display: none !important; display: none; overflow: hidden; float: left; width: 0px; max-height: 0px; max-width: 0px; line-height: 0px; visibility: hidden">
+We found 10 additional rentals matching your search.&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&#847;&zwnj;&nbsp;&#8199;&#65279;&shy;&nbsp;&nbsp;
+</div>
+<!--<![endif]-->
+<!-- template_id: instant_search_digest_rental_atomized -->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+<tr>
+<td align="center" style="padding: 0px 20px">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="font-size: 0px; line-height: 32px">&nbsp;</td></tr></table>
+<h1 style="margin: 0 auto; padding: 0">
+<a href="https://click.mail.zillow.com/f/a/REDACTED?target=https%3A%2F%2Fwww.zillow.com%2F%3Frtoken%3DREDACTED" target="_blank" style="text-decoration: none">
+<img class="imgLight" src="https://zillowstatic.com/s3/email-statics/images/Zillow_Logo_300x64.png" alt="Zillow" border="0" height="32" width="150" style="display: block; color: #006aff; font-family: Arial, sans-serif; font-weight: bold; font-size: 32px; line-height: 1; text-align: center; text-decoration: none; margin: 0 auto; padding: 0; max-width: 100%; height: auto" />
+<!--[if !mso]><! -->
+<div class="imgDark" style="display: none">
+<img src="https://zillowstatic.com/s3/email-statics/images/Zillow_Logo_300x64_dm.png" alt="Zillow" border="0" height="32" width="150" style="display: block; color: #ffffff; font-family: Arial, sans-serif; font-weight: bold; font-size: 32px; line-height: 1; text-align: center; text-decoration: none; margin: 0 auto; padding: 0; max-width: 100%; height: auto" />
+</div>
+<!--<![endif]-->
+</a>
+</h1>
+
+<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="font-size: 0px; line-height: 24px">&nbsp;</td></tr></table>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0">
+<tr>
+<td style="border-bottom: 2px solid #ffd237; width: 152px; font-size: 0; height: 0; line-height: 0; mso-line-height-rule: exactly">&nbsp;</td>
+</tr>
+</table>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td class="lh24" style="font-size: 0px; line-height: 40px">&nbsp;</td></tr></table>
+
+
+<table role="presentation" class="mw504 w100p" cellpadding="0" cellspacing="0" border="0" style="width: 504px">
+<tr>
+<td align="center">
+<p class="font14" style="font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-weight: 400; font-size: 16px; line-height: 24px; color: #2a2a33; margin: 0; padding: 0">We found 10 additional rentals
+<a class="txtLinkPrimary" href="https://click.mail.zillow.com/f/a/REDACTED?target=https%3A%2F%2Fwww.zillow.com%2Frouting%2Femail%2Fproperty-notifications%2Fview-all_target%2FX1-REDACTED%2F%3Frtoken%3DREDACTED"  style="color: #0d4599; font-weight: 400; text-decoration: underline">matching your search.</a>
+</p>
+</td>
+</tr>
+</table>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td class="lh24" style="font-size: 0px; line-height: 40px">&nbsp;</td></tr></table>
+
+
+
+<table role="presentation" class="mw504 w100p dmBorderGray500 dmBgGray700" align="center" cellpadding="0" cellspacing="0" border="0" style="width: 504px; border: 1px solid #d1d1d5; border-radius: 4px; mso-border-alt: 0; background-color: #ffffff">
+<tr>
+<th class="stackCellWrap dmBgGray600 borderRadiusTop" align="center" background="https://photos.zillowstatic.com/fp/6382d142572bf524152e2111daa7cef9-p_i.jpg" style="background-repeat: no-repeat; background-position: center; background-size: cover; border-radius: 4px 0px 0px 4px; background-color: #f1f1f4">
+<!--[if gte mso 9]>
+<v:image xmlns:v="urn:schemas-microsoft-com:vml" fill="true" stroke="false" style="border: 0px; display: inline-block; width: 250px; height: 184px;" src="https://photos.zillowstatic.com/fp/6382d142572bf524152e2111daa7cef9-p_i.jpg" />
+<v:rect xmlns:v="urn:schemas-microsoft-com:vml" fill="true" stroke="false" style="border: 0px; display: inline-block; position: absolute; width: 250px; height: 184px;" href="https://www.zillow.com/routing/email/property-notifications/zpid_target/300201171_zpid/X1-REDACTED/?z&rtoken=REDACTED&utm_campaign=emo-instantsearchdigest-rental&utm_source=email&utm_term=REDACTED&utm_medium=email&utm_content=forrentimage" data-msys-linkname="emo-instantsearchdigest-rental-forrentimage">
+<v:fill opacity="0%" color="#d1d1d5" />
+<v:textbox inset="0,0,0,0">
+<![endif]-->
+<a href="https://click.mail.zillow.com/f/a/REDACTED?target=https%3A%2F%2Fwww.zillow.com%2Frouting%2Femail%2Fproperty-notifications%2Fzpid_target%2F300201171_zpid%2FX1-REDACTED%2F%3Fz%26rtoken%3DREDACTED" style="text-decoration: none">
+<table role="presentation" class="w100p" align="center" cellpadding="0" cellspacing="0" border="0" width="248" style="width: 248px">
+<tr>
+<td width="8" style="font-size: 0px; line-height: 0px">&nbsp;</td>
+<td align="left" valign="top" height="33" style="height: 33px; padding: 8px 0">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0">
+<tr>
+<td align="center" valign="top" height="25">
+<p class="badge label" style="background-color: #f9f9fb; border-radius: 4px; font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-weight: 700; font-size: 12px; line-height: 15px; color: #2a2a33; mso-border-alt: 0; mso-padding-alt: 0; margin: 0; padding: 1px 0">
+<i style="letter-spacing: 4px; mso-text-raise: 6px">&nbsp;</i>
+<span class="dot dmTxtPurple300" style="font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-weight: 700; line-height: 16px; letter-spacing: 1px; color: #b375ff; mso-text-raise: 3px">&#9679;&nbsp;</span><span class="indicatorText dmTxtGray600" style="font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-weight: 700; mso-text-raise: 2px; vertical-align: 1px">For rent</span>
+<i style="letter-spacing: 4px; mso-text-raise: 6px">&nbsp;</i>
+</p>
+</td>
+<td width="4" style="font-size: 0px; line-height: 0px">&nbsp;</td>
+</tr>
+</table>
+</td>
+<td align="right" valign="top" height="33" style="height: 33px; padding: 8px 8px 8px 0">
+</td>
+</tr>
+<tr>
+<td class="h00 padb35p" colspan="3" height="93" style="height: 93px" role="img" aria-label="Photo of a Home"></td>
+</tr>
+<tr>
+<td colspan="3" align="right" valign="bottom" height="24" style="height: 24px; padding: 8px">
+</td>
+</tr>
+</table>
+</a>
+<!--[if gte mso 9]>
+</v:textbox>
+</v:fill>
+</v:rect>
+</v:image>
+<![endif]-->
+</th>
+<th class="stackCellWrap w100p" align="left" valign="top" style="width: 254px">
+<a href="https://click.mail.zillow.com/f/a/REDACTED?target=https%3A%2F%2Fwww.zillow.com%2Frouting%2Femail%2Fproperty-notifications%2Fzpid_target%2F300201171_zpid%2FX1-REDACTED%2F%3Fz%26rtoken%3DREDACTED" style="text-decoration: none">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+<tr>
+<td class="hauto pad08" align="left" valign="top" height="172" style="height: 172px; padding: 8px 8px 4px 12px; font-weight: 400">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0">
+<tr>
+<td valign="middle">
+<h5 class="font20" style="display: inline-block; font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-size: 16px; line-height: 24px; font-weight: 700; color: #2a2a33; margin: 0; padding: 0">$5,000/mo</h5>
+</td>
+</tr>
+</table>
+<p style="font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-size: 14px; line-height: 24px; color: #2a2a33; margin: 0; padding: 0">
+<b>2</b>&nbsp;<abbr title="bedrooms" style="text-decoration: none">bd</abbr>
+<span style="color: #d1d1d5"> | </span>
+<b>2</b>&nbsp;<abbr title="bathrooms" style="text-decoration: none">ba</abbr>
+<span style="color: #d1d1d5"> | </span>
+<b>1,031</b>&nbsp;<abbr title="square feet" style="text-decoration: none">sqft</abbr>
+<span style="color: #d1d1d5"> | </span>
+<span style="white-space: nowrap">Pets</span>
+</p>
+<p style="font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-size: 14px; line-height: 20px; color: #2a2a33; margin: 0; padding: 0">1399 Park Ave APT 7B, New York, NY</p>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0">
+<tr><td colspan="3" height="2" style="font-size:0;line-height:2px;">&nbsp;</td></tr>
+<tr>
+<td valign="top" align="right" style="padding: 4px 4px 0 0; font-size: 0">
+<img class="iconInverse alt" src="https://www.zillowstatic.com/bedrock/app/uploads/sites/36/2024/03/icon_house.png" border="0" alt="House Icon" width="16" style="display: block; font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-weight: 700; font-size: 14px; color: #2a2a33; mso-text-raise: 14px" />
+</td>
+<td valign="top" align="left" style="font-size: 0">
+<p style="font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-size: 14px; line-height: 24px; color: #2a2a33; font-weight: 700; margin: 0; padding: 0; mso-text-raise: 4px; mso-line-height-rule: exactly"><abbr title="open house" style="text-decoration: none">Open:</abbr>&nbsp;</p>
+</td>
+<td valign="top" align="left" style="font-size: 0">
+<p style="white-space: nowrap; font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-size: 14px; line-height: 24px; color: #2a2a33; margin: 0; padding: 0; mso-text-raise: 4px; mso-line-height-rule: exactly">Fri. 4pm-5pm</p>
+</td>
+</tr>
+</table>
+<p style="font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-size: 10px; line-height: 16px; color: #596b82; margin: 2px 0 0 0; padding: 0">Listing by: Compass</p>
+</td>
+</tr>
+</table>
+</a>
+</th>
+</tr>
+</table>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="font-size: 0px; line-height: 24px">&nbsp;</td></tr></table>
+
+<table role="presentation" class="mw504 w100p dmBorderGray500 dmBgGray700" align="center" cellpadding="0" cellspacing="0" border="0" style="width: 504px; border: 1px solid #d1d1d5; border-radius: 4px; mso-border-alt: 0; background-color: #ffffff">
+<tr>
+<th class="stackCellWrap dmBgGray600 borderRadiusTop" align="center" background="https://photos.zillowstatic.com/fp/db5597bcce52720886c03eab55ec3869-p_i.jpg" style="background-repeat: no-repeat; background-position: center; background-size: cover; border-radius: 4px 0px 0px 4px; background-color: #f1f1f4">
+<!--[if gte mso 9]>
+<v:image xmlns:v="urn:schemas-microsoft-com:vml" fill="true" stroke="false" style="border: 0px; display: inline-block; width: 250px; height: 184px;" src="https://photos.zillowstatic.com/fp/db5597bcce52720886c03eab55ec3869-p_i.jpg" />
+<v:rect xmlns:v="urn:schemas-microsoft-com:vml" fill="true" stroke="false" style="border: 0px; display: inline-block; position: absolute; width: 250px; height: 184px;" href="https://www.zillow.com/routing/email/property-notifications/zpid_target/2061807033_zpid/X1-REDACTED/?z&rtoken=REDACTED&utm_campaign=emo-instantsearchdigest-rental&utm_source=email&utm_term=REDACTED&utm_medium=email&utm_content=forrentimage" data-msys-linkname="emo-instantsearchdigest-rental-forrentimage">
+<v:fill opacity="0%" color="#d1d1d5" />
+<v:textbox inset="0,0,0,0">
+<![endif]-->
+<a href="https://click.mail.zillow.com/f/a/REDACTED?target=https%3A%2F%2Fwww.zillow.com%2Frouting%2Femail%2Fproperty-notifications%2Fzpid_target%2F2061807033_zpid%2FX1-REDACTED%2F%3Fz%26rtoken%3DREDACTED" style="text-decoration: none">
+<table role="presentation" class="w100p" align="center" cellpadding="0" cellspacing="0" border="0" width="248" style="width: 248px">
+<tr>
+<td width="8" style="font-size: 0px; line-height: 0px">&nbsp;</td>
+<td align="left" valign="top" height="33" style="height: 33px; padding: 8px 0">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0">
+<tr>
+<td align="center" valign="top" height="25">
+<p class="badge label" style="background-color: #f9f9fb; border-radius: 4px; font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-weight: 700; font-size: 12px; line-height: 15px; color: #2a2a33; mso-border-alt: 0; mso-padding-alt: 0; margin: 0; padding: 1px 0">
+<i style="letter-spacing: 4px; mso-text-raise: 6px">&nbsp;</i>
+<span class="dot dmTxtPurple300" style="font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-weight: 700; line-height: 16px; letter-spacing: 1px; color: #b375ff; mso-text-raise: 3px">&#9679;&nbsp;</span><span class="indicatorText dmTxtGray600" style="font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-weight: 700; mso-text-raise: 2px; vertical-align: 1px">For rent</span>
+<i style="letter-spacing: 4px; mso-text-raise: 6px">&nbsp;</i>
+</p>
+</td>
+<td width="4" style="font-size: 0px; line-height: 0px">&nbsp;</td>
+<td align="center" valign="top" height="25">
+<p class="badge status" style="background-color: #db3a00; border-radius: 4px; font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-weight: 700; font-size: 12px; line-height: 15px; color: #ffffff; mso-border-alt: 0; mso-padding-alt: 0; margin: 0; padding: 3px 0 2px 0">
+<i style="letter-spacing: 4px; mso-text-raise: 7px">&nbsp;</i>
+<span style="font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-weight: 700; mso-text-raise: 4px">New</span>
+<i style="letter-spacing: 4px; mso-text-raise: 7px">&nbsp;</i>
+</p>
+</td>
+</tr>
+</table>
+</td>
+<td align="right" valign="top" height="33" style="height: 33px; padding: 8px 8px 8px 0">
+</td>
+</tr>
+<tr>
+<td class="h00 padb35p" colspan="3" height="93" style="height: 93px" role="img" aria-label="Photo of a Home"></td>
+</tr>
+<tr>
+<td colspan="3" align="right" valign="bottom" height="24" style="height: 24px; padding: 8px">
+</td>
+</tr>
+</table>
+</a>
+<!--[if gte mso 9]>
+</v:textbox>
+</v:fill>
+</v:rect>
+</v:image>
+<![endif]-->
+</th>
+<th class="stackCellWrap w100p" align="left" valign="top" style="width: 254px">
+<a href="https://click.mail.zillow.com/f/a/REDACTED?target=https%3A%2F%2Fwww.zillow.com%2Frouting%2Femail%2Fproperty-notifications%2Fzpid_target%2F2061807033_zpid%2FX1-REDACTED%2F%3Fz%26rtoken%3DREDACTED" style="text-decoration: none">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+<tr>
+<td class="hauto pad08" align="left" valign="top" height="172" style="height: 172px; padding: 8px 8px 4px 12px; font-weight: 400">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0">
+<tr>
+<td valign="middle">
+<h5 class="font20" style="display: inline-block; font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-size: 16px; line-height: 24px; font-weight: 700; color: #2a2a33; margin: 0; padding: 0">$4,295/mo</h5>
+</td>
+</tr>
+</table>
+<p style="font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-size: 14px; line-height: 24px; color: #2a2a33; margin: 0; padding: 0">
+<b>2</b>&nbsp;<abbr title="bedrooms" style="text-decoration: none">bd</abbr>
+<span style="color: #d1d1d5"> | </span>
+<b>2</b>&nbsp;<abbr title="bathrooms" style="text-decoration: none">ba</abbr>
+<span style="color: #d1d1d5"> | </span>
+<b>--</b>&nbsp;<abbr title="square feet" style="text-decoration: none">sqft</abbr>
+<span style="color: #d1d1d5"> | </span>
+<span style="white-space: nowrap">Pets</span>
+</p>
+<p style="font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-size: 14px; line-height: 20px; color: #2a2a33; margin: 0; padding: 0">60 W 125th St APT 504, New York, NY</p>
+<p style="font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-size: 10px; line-height: 16px; color: #596b82; margin: 2px 0 0 0; padding: 0">Listing by: REAL New York</p>
+</td>
+</tr>
+</table>
+</a>
+</th>
+</tr>
+</table>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="font-size: 0px; line-height: 24px">&nbsp;</td></tr></table>
+
+<table role="presentation" class="mw504 w100p dmBorderGray500 dmBgGray700" align="center" cellpadding="0" cellspacing="0" border="0" style="width: 504px; border: 1px solid #d1d1d5; border-radius: 4px; mso-border-alt: 0; background-color: #ffffff">
+<tr>
+<th class="stackCellWrap dmBgGray600 borderRadiusTop" align="center" background="https://photos.zillowstatic.com/fp/9dad5dde2322903d5a0a5430007630b2-p_i.jpg" style="background-repeat: no-repeat; background-position: center; background-size: cover; border-radius: 4px 0px 0px 4px; background-color: #f1f1f4">
+<!--[if gte mso 9]>
+<v:image xmlns:v="urn:schemas-microsoft-com:vml" fill="true" stroke="false" style="border: 0px; display: inline-block; width: 250px; height: 184px;" src="https://photos.zillowstatic.com/fp/9dad5dde2322903d5a0a5430007630b2-p_i.jpg" />
+<v:rect xmlns:v="urn:schemas-microsoft-com:vml" fill="true" stroke="false" style="border: 0px; display: inline-block; position: absolute; width: 250px; height: 184px;" href="https://www.zillow.com/routing/email/property-notifications/zpid_target/79979028_zpid/X1-REDACTED/?z&rtoken=REDACTED&utm_campaign=emo-instantsearchdigest-rental&utm_source=email&utm_term=REDACTED&utm_medium=email&utm_content=forrentimage" data-msys-linkname="emo-instantsearchdigest-rental-forrentimage">
+<v:fill opacity="0%" color="#d1d1d5" />
+<v:textbox inset="0,0,0,0">
+<![endif]-->
+<a href="https://click.mail.zillow.com/f/a/REDACTED?target=https%3A%2F%2Fwww.zillow.com%2Frouting%2Femail%2Fproperty-notifications%2Fzpid_target%2F79979028_zpid%2FX1-REDACTED%2F%3Fz%26rtoken%3DREDACTED" style="text-decoration: none">
+<table role="presentation" class="w100p" align="center" cellpadding="0" cellspacing="0" border="0" width="248" style="width: 248px">
+<tr>
+<td width="8" style="font-size: 0px; line-height: 0px">&nbsp;</td>
+<td align="left" valign="top" height="33" style="height: 33px; padding: 8px 0">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0">
+<tr>
+<td align="center" valign="top" height="25">
+<p class="badge label" style="background-color: #f9f9fb; border-radius: 4px; font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-weight: 700; font-size: 12px; line-height: 15px; color: #2a2a33; mso-border-alt: 0; mso-padding-alt: 0; margin: 0; padding: 1px 0">
+<i style="letter-spacing: 4px; mso-text-raise: 6px">&nbsp;</i>
+<span class="dot dmTxtPurple300" style="font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-weight: 700; line-height: 16px; letter-spacing: 1px; color: #b375ff; mso-text-raise: 3px">&#9679;&nbsp;</span><span class="indicatorText dmTxtGray600" style="font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-weight: 700; mso-text-raise: 2px; vertical-align: 1px">For rent</span>
+<i style="letter-spacing: 4px; mso-text-raise: 6px">&nbsp;</i>
+</p>
+</td>
+<td width="4" style="font-size: 0px; line-height: 0px">&nbsp;</td>
+</tr>
+</table>
+</td>
+<td align="right" valign="top" height="33" style="height: 33px; padding: 8px 8px 8px 0">
+</td>
+</tr>
+<tr>
+<td class="h00 padb35p" colspan="3" height="93" style="height: 93px" role="img" aria-label="Photo of a Home"></td>
+</tr>
+<tr>
+<td colspan="3" align="right" valign="bottom" height="24" style="height: 24px; padding: 8px">
+</td>
+</tr>
+</table>
+</a>
+<!--[if gte mso 9]>
+</v:textbox>
+</v:fill>
+</v:rect>
+</v:image>
+<![endif]-->
+</th>
+<th class="stackCellWrap w100p" align="left" valign="top" style="width: 254px">
+<a href="https://click.mail.zillow.com/f/a/REDACTED?target=https%3A%2F%2Fwww.zillow.com%2Frouting%2Femail%2Fproperty-notifications%2Fzpid_target%2F79979028_zpid%2FX1-REDACTED%2F%3Fz%26rtoken%3DREDACTED" style="text-decoration: none">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+<tr>
+<td class="hauto pad08" align="left" valign="top" height="172" style="height: 172px; padding: 8px 8px 4px 12px; font-weight: 400">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0">
+<tr>
+<td valign="middle">
+<h5 class="font20" style="display: inline-block; font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-size: 16px; line-height: 24px; font-weight: 700; color: #2a2a33; margin: 0; padding: 0">$4,500/mo</h5>
+</td>
+</tr>
+</table>
+<p style="font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-size: 14px; line-height: 24px; color: #2a2a33; margin: 0; padding: 0">
+<b>2</b>&nbsp;<abbr title="bedrooms" style="text-decoration: none">bd</abbr>
+<span style="color: #d1d1d5"> | </span>
+<b>2</b>&nbsp;<abbr title="bathrooms" style="text-decoration: none">ba</abbr>
+<span style="color: #d1d1d5"> | </span>
+<b>--</b>&nbsp;<abbr title="square feet" style="text-decoration: none">sqft</abbr>
+<span style="color: #d1d1d5"> | </span>
+<span style="white-space: nowrap">Pets</span>
+</p>
+<p style="font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-size: 14px; line-height: 20px; color: #2a2a33; margin: 0; padding: 0">220 W 111th St APT 2D, New York, NY</p>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0">
+<tr><td colspan="3" height="2" style="font-size:0;line-height:2px;">&nbsp;</td></tr>
+<tr>
+<td valign="top" align="right" style="padding: 4px 4px 0 0; font-size: 0">
+<img class="iconInverse alt" src="https://www.zillowstatic.com/bedrock/app/uploads/sites/36/2024/03/icon_house.png" border="0" alt="House Icon" width="16" style="display: block; font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-weight: 700; font-size: 14px; color: #2a2a33; mso-text-raise: 14px" />
+</td>
+<td valign="top" align="left" style="font-size: 0">
+<p style="font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-size: 14px; line-height: 24px; color: #2a2a33; font-weight: 700; margin: 0; padding: 0; mso-text-raise: 4px; mso-line-height-rule: exactly"><abbr title="open house" style="text-decoration: none">Open:</abbr>&nbsp;</p>
+</td>
+<td valign="top" align="left" style="font-size: 0">
+<p style="white-space: nowrap; font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-size: 14px; line-height: 24px; color: #2a2a33; margin: 0; padding: 0; mso-text-raise: 4px; mso-line-height-rule: exactly">Sun. 1:30pm-2:30pm</p>
+</td>
+</tr>
+</table>
+<p style="font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-size: 10px; line-height: 16px; color: #596b82; margin: 2px 0 0 0; padding: 0">Listing by: Brown Harris Stevens</p>
+</td>
+</tr>
+</table>
+</a>
+</th>
+</tr>
+</table>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="font-size: 0px; line-height: 24px">&nbsp;</td></tr></table>
+
+<table role="presentation" class="mw504 w100p dmBorderGray500 dmBgGray700" align="center" cellpadding="0" cellspacing="0" border="0" style="width: 504px; border: 1px solid #d1d1d5; border-radius: 4px; mso-border-alt: 0; background-color: #ffffff">
+<tr>
+<th class="stackCellWrap dmBgGray600 borderRadiusTop" align="center" background="https://photos.zillowstatic.com/fp/3bac0d277981943d0ced22bc027443ce-p_i.jpg" style="background-repeat: no-repeat; background-position: center; background-size: cover; border-radius: 4px 0px 0px 4px; background-color: #f1f1f4">
+<!--[if gte mso 9]>
+<v:image xmlns:v="urn:schemas-microsoft-com:vml" fill="true" stroke="false" style="border: 0px; display: inline-block; width: 250px; height: 184px;" src="https://photos.zillowstatic.com/fp/3bac0d277981943d0ced22bc027443ce-p_i.jpg" />
+<v:rect xmlns:v="urn:schemas-microsoft-com:vml" fill="true" stroke="false" style="border: 0px; display: inline-block; position: absolute; width: 250px; height: 184px;" href="https://www.zillow.com/routing/email/property-notifications/zpid_target/463767673_zpid/X1-REDACTED/?z&rtoken=REDACTED&utm_campaign=emo-instantsearchdigest-rental&utm_source=email&utm_term=REDACTED&utm_medium=email&utm_content=forrentimage" data-msys-linkname="emo-instantsearchdigest-rental-forrentimage">
+<v:fill opacity="0%" color="#d1d1d5" />
+<v:textbox inset="0,0,0,0">
+<![endif]-->
+<a href="https://click.mail.zillow.com/f/a/REDACTED?target=https%3A%2F%2Fwww.zillow.com%2Frouting%2Femail%2Fproperty-notifications%2Fzpid_target%2F463767673_zpid%2FX1-REDACTED%2F%3Fz%26rtoken%3DREDACTED" style="text-decoration: none">
+<table role="presentation" class="w100p" align="center" cellpadding="0" cellspacing="0" border="0" width="248" style="width: 248px">
+<tr>
+<td width="8" style="font-size: 0px; line-height: 0px">&nbsp;</td>
+<td align="left" valign="top" height="33" style="height: 33px; padding: 8px 0">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0">
+<tr>
+<td align="center" valign="top" height="25">
+<p class="badge label" style="background-color: #f9f9fb; border-radius: 4px; font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-weight: 700; font-size: 12px; line-height: 15px; color: #2a2a33; mso-border-alt: 0; mso-padding-alt: 0; margin: 0; padding: 1px 0">
+<i style="letter-spacing: 4px; mso-text-raise: 6px">&nbsp;</i>
+<span class="dot dmTxtPurple300" style="font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-weight: 700; line-height: 16px; letter-spacing: 1px; color: #b375ff; mso-text-raise: 3px">&#9679;&nbsp;</span><span class="indicatorText dmTxtGray600" style="font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-weight: 700; mso-text-raise: 2px; vertical-align: 1px">For rent</span>
+<i style="letter-spacing: 4px; mso-text-raise: 6px">&nbsp;</i>
+</p>
+</td>
+<td width="4" style="font-size: 0px; line-height: 0px">&nbsp;</td>
+<td align="center" valign="top" height="25">
+<p class="badge status" style="background-color: #db3a00; border-radius: 4px; font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-weight: 700; font-size: 12px; line-height: 15px; color: #ffffff; mso-border-alt: 0; mso-padding-alt: 0; margin: 0; padding: 3px 0 2px 0">
+<i style="letter-spacing: 4px; mso-text-raise: 7px">&nbsp;</i>
+<span style="font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-weight: 700; mso-text-raise: 4px">New</span>
+<i style="letter-spacing: 4px; mso-text-raise: 7px">&nbsp;</i>
+</p>
+</td>
+</tr>
+</table>
+</td>
+<td align="right" valign="top" height="33" style="height: 33px; padding: 8px 8px 8px 0">
+</td>
+</tr>
+<tr>
+<td class="h00 padb35p" colspan="3" height="93" style="height: 93px" role="img" aria-label="Photo of a Home"></td>
+</tr>
+<tr>
+<td colspan="3" align="right" valign="bottom" height="24" style="height: 24px; padding: 8px">
+</td>
+</tr>
+</table>
+</a>
+<!--[if gte mso 9]>
+</v:textbox>
+</v:fill>
+</v:rect>
+</v:image>
+<![endif]-->
+</th>
+<th class="stackCellWrap w100p" align="left" valign="top" style="width: 254px">
+<a href="https://click.mail.zillow.com/f/a/REDACTED?target=https%3A%2F%2Fwww.zillow.com%2Frouting%2Femail%2Fproperty-notifications%2Fzpid_target%2F463767673_zpid%2FX1-REDACTED%2F%3Fz%26rtoken%3DREDACTED" style="text-decoration: none">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+<tr>
+<td class="hauto pad08" align="left" valign="top" height="172" style="height: 172px; padding: 8px 8px 4px 12px; font-weight: 400">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0">
+<tr>
+<td valign="middle">
+<h5 class="font20" style="display: inline-block; font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-size: 16px; line-height: 24px; font-weight: 700; color: #2a2a33; margin: 0; padding: 0">$4,825/mo</h5>
+</td>
+</tr>
+</table>
+<p style="font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-size: 14px; line-height: 24px; color: #2a2a33; margin: 0; padding: 0">
+<b>2</b>&nbsp;<abbr title="bedrooms" style="text-decoration: none">bd</abbr>
+<span style="color: #d1d1d5"> | </span>
+<b>2</b>&nbsp;<abbr title="bathrooms" style="text-decoration: none">ba</abbr>
+<span style="color: #d1d1d5"> | </span>
+<b>--</b>&nbsp;<abbr title="square feet" style="text-decoration: none">sqft</abbr>
+<span style="color: #d1d1d5"> | </span>
+<span style="white-space: nowrap">Pets</span>
+</p>
+<p style="font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-size: 14px; line-height: 20px; color: #2a2a33; margin: 0; padding: 0">402 W 44th St #4V, New York, NY</p>
+<p style="font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-size: 10px; line-height: 16px; color: #596b82; margin: 2px 0 0 0; padding: 0">Listing by: Gold & Appel Realty Corp</p>
+</td>
+</tr>
+</table>
+</a>
+</th>
+</tr>
+</table>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="font-size: 0px; line-height: 24px">&nbsp;</td></tr></table>
+
+<table role="presentation" class="mw504 w100p dmBorderGray500 dmBgGray700" align="center" cellpadding="0" cellspacing="0" border="0" style="width: 504px; border: 1px solid #d1d1d5; border-radius: 4px; mso-border-alt: 0; background-color: #ffffff">
+<tr>
+<th class="stackCellWrap dmBgGray600 borderRadiusTop" align="center" background="https://photos.zillowstatic.com/fp/ee62d8b25916b3780ea5adf43addb34d-p_i.jpg" style="background-repeat: no-repeat; background-position: center; background-size: cover; border-radius: 4px 0px 0px 4px; background-color: #f1f1f4">
+<!--[if gte mso 9]>
+<v:image xmlns:v="urn:schemas-microsoft-com:vml" fill="true" stroke="false" style="border: 0px; display: inline-block; width: 250px; height: 184px;" src="https://photos.zillowstatic.com/fp/ee62d8b25916b3780ea5adf43addb34d-p_i.jpg" />
+<v:rect xmlns:v="urn:schemas-microsoft-com:vml" fill="true" stroke="false" style="border: 0px; display: inline-block; position: absolute; width: 250px; height: 184px;" href="https://www.zillow.com/routing/email/property-notifications/zpid_target/463497086_zpid/X1-REDACTED/?z&rtoken=REDACTED&utm_campaign=emo-instantsearchdigest-rental&utm_source=email&utm_term=REDACTED&utm_medium=email&utm_content=forrentimage" data-msys-linkname="emo-instantsearchdigest-rental-forrentimage">
+<v:fill opacity="0%" color="#d1d1d5" />
+<v:textbox inset="0,0,0,0">
+<![endif]-->
+<a href="https://click.mail.zillow.com/f/a/REDACTED?target=https%3A%2F%2Fwww.zillow.com%2Frouting%2Femail%2Fproperty-notifications%2Fzpid_target%2F463497086_zpid%2FX1-REDACTED%2F%3Fz%26rtoken%3DREDACTED" style="text-decoration: none">
+<table role="presentation" class="w100p" align="center" cellpadding="0" cellspacing="0" border="0" width="248" style="width: 248px">
+<tr>
+<td width="8" style="font-size: 0px; line-height: 0px">&nbsp;</td>
+<td align="left" valign="top" height="33" style="height: 33px; padding: 8px 0">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0">
+<tr>
+<td align="center" valign="top" height="25">
+<p class="badge label" style="background-color: #f9f9fb; border-radius: 4px; font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-weight: 700; font-size: 12px; line-height: 15px; color: #2a2a33; mso-border-alt: 0; mso-padding-alt: 0; margin: 0; padding: 1px 0">
+<i style="letter-spacing: 4px; mso-text-raise: 6px">&nbsp;</i>
+<span class="dot dmTxtPurple300" style="font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-weight: 700; line-height: 16px; letter-spacing: 1px; color: #b375ff; mso-text-raise: 3px">&#9679;&nbsp;</span><span class="indicatorText dmTxtGray600" style="font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-weight: 700; mso-text-raise: 2px; vertical-align: 1px">For rent</span>
+<i style="letter-spacing: 4px; mso-text-raise: 6px">&nbsp;</i>
+</p>
+</td>
+<td width="4" style="font-size: 0px; line-height: 0px">&nbsp;</td>
+<td align="center" valign="top" height="25">
+<p class="badge status" style="background-color: #db3a00; border-radius: 4px; font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-weight: 700; font-size: 12px; line-height: 15px; color: #ffffff; mso-border-alt: 0; mso-padding-alt: 0; margin: 0; padding: 3px 0 2px 0">
+<i style="letter-spacing: 4px; mso-text-raise: 7px">&nbsp;</i>
+<span style="font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-weight: 700; mso-text-raise: 4px">New</span>
+<i style="letter-spacing: 4px; mso-text-raise: 7px">&nbsp;</i>
+</p>
+</td>
+</tr>
+</table>
+</td>
+<td align="right" valign="top" height="33" style="height: 33px; padding: 8px 8px 8px 0">
+</td>
+</tr>
+<tr>
+<td class="h00 padb35p" colspan="3" height="93" style="height: 93px" role="img" aria-label="Photo of a Home"></td>
+</tr>
+<tr>
+<td colspan="3" align="right" valign="bottom" height="24" style="height: 24px; padding: 8px">
+</td>
+</tr>
+</table>
+</a>
+<!--[if gte mso 9]>
+</v:textbox>
+</v:fill>
+</v:rect>
+</v:image>
+<![endif]-->
+</th>
+<th class="stackCellWrap w100p" align="left" valign="top" style="width: 254px">
+<a href="https://click.mail.zillow.com/f/a/REDACTED?target=https%3A%2F%2Fwww.zillow.com%2Frouting%2Femail%2Fproperty-notifications%2Fzpid_target%2F463497086_zpid%2FX1-REDACTED%2F%3Fz%26rtoken%3DREDACTED" style="text-decoration: none">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+<tr>
+<td class="hauto pad08" align="left" valign="top" height="172" style="height: 172px; padding: 8px 8px 4px 12px; font-weight: 400">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0">
+<tr>
+<td valign="middle">
+<h5 class="font20" style="display: inline-block; font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-size: 16px; line-height: 24px; font-weight: 700; color: #2a2a33; margin: 0; padding: 0">$4,568/mo</h5>
+</td>
+</tr>
+</table>
+<p style="font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-size: 14px; line-height: 24px; color: #2a2a33; margin: 0; padding: 0">
+<b>2</b>&nbsp;<abbr title="bedrooms" style="text-decoration: none">bd</abbr>
+<span style="color: #d1d1d5"> | </span>
+<b>2</b>&nbsp;<abbr title="bathrooms" style="text-decoration: none">ba</abbr>
+<span style="color: #d1d1d5"> | </span>
+<b>--</b>&nbsp;<abbr title="square feet" style="text-decoration: none">sqft</abbr>
+<span style="color: #d1d1d5"> | </span>
+<span style="white-space: nowrap">Pets</span>
+</p>
+<p style="font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-size: 14px; line-height: 20px; color: #2a2a33; margin: 0; padding: 0">1440 Amsterdam Ave #1417, New York, NY</p>
+<p style="font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-size: 10px; line-height: 16px; color: #596b82; margin: 2px 0 0 0; padding: 0">Listing by: Triumph Property Group</p>
+</td>
+</tr>
+</table>
+</a>
+</th>
+</tr>
+</table>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="font-size: 0px; line-height: 24px">&nbsp;</td></tr></table>
+
+<table role="presentation" class="mw504 w100p dmBorderGray500 dmBgGray700" align="center" cellpadding="0" cellspacing="0" border="0" style="width: 504px; border: 1px solid #d1d1d5; border-radius: 4px; mso-border-alt: 0; background-color: #ffffff">
+<tr>
+<th class="stackCellWrap dmBgGray600 borderRadiusTop" align="center" background="https://photos.zillowstatic.com/fp/386f417a79882a4d39cd9c3a04a739e6-p_i.jpg" style="background-repeat: no-repeat; background-position: center; background-size: cover; border-radius: 4px 0px 0px 4px; background-color: #f1f1f4">
+<!--[if gte mso 9]>
+<v:image xmlns:v="urn:schemas-microsoft-com:vml" fill="true" stroke="false" style="border: 0px; display: inline-block; width: 250px; height: 184px;" src="https://photos.zillowstatic.com/fp/386f417a79882a4d39cd9c3a04a739e6-p_i.jpg" />
+<v:rect xmlns:v="urn:schemas-microsoft-com:vml" fill="true" stroke="false" style="border: 0px; display: inline-block; position: absolute; width: 250px; height: 184px;" href="https://www.zillow.com/routing/email/property-notifications/zpid_target/463762856_zpid/X1-REDACTED/?z&rtoken=REDACTED&utm_campaign=emo-instantsearchdigest-rental&utm_source=email&utm_term=REDACTED&utm_medium=email&utm_content=forrentimage" data-msys-linkname="emo-instantsearchdigest-rental-forrentimage">
+<v:fill opacity="0%" color="#d1d1d5" />
+<v:textbox inset="0,0,0,0">
+<![endif]-->
+<a href="https://click.mail.zillow.com/f/a/REDACTED?target=https%3A%2F%2Fwww.zillow.com%2Frouting%2Femail%2Fproperty-notifications%2Fzpid_target%2F463762856_zpid%2FX1-REDACTED%2F%3Fz%26rtoken%3DREDACTED" style="text-decoration: none">
+<table role="presentation" class="w100p" align="center" cellpadding="0" cellspacing="0" border="0" width="248" style="width: 248px">
+<tr>
+<td width="8" style="font-size: 0px; line-height: 0px">&nbsp;</td>
+<td align="left" valign="top" height="33" style="height: 33px; padding: 8px 0">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0">
+<tr>
+<td align="center" valign="top" height="25">
+<p class="badge label" style="background-color: #f9f9fb; border-radius: 4px; font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-weight: 700; font-size: 12px; line-height: 15px; color: #2a2a33; mso-border-alt: 0; mso-padding-alt: 0; margin: 0; padding: 1px 0">
+<i style="letter-spacing: 4px; mso-text-raise: 6px">&nbsp;</i>
+<span class="dot dmTxtPurple300" style="font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-weight: 700; line-height: 16px; letter-spacing: 1px; color: #b375ff; mso-text-raise: 3px">&#9679;&nbsp;</span><span class="indicatorText dmTxtGray600" style="font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-weight: 700; mso-text-raise: 2px; vertical-align: 1px">For rent</span>
+<i style="letter-spacing: 4px; mso-text-raise: 6px">&nbsp;</i>
+</p>
+</td>
+<td width="4" style="font-size: 0px; line-height: 0px">&nbsp;</td>
+<td align="center" valign="top" height="25">
+<p class="badge status" style="background-color: #db3a00; border-radius: 4px; font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-weight: 700; font-size: 12px; line-height: 15px; color: #ffffff; mso-border-alt: 0; mso-padding-alt: 0; margin: 0; padding: 3px 0 2px 0">
+<i style="letter-spacing: 4px; mso-text-raise: 7px">&nbsp;</i>
+<span style="font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-weight: 700; mso-text-raise: 4px">New</span>
+<i style="letter-spacing: 4px; mso-text-raise: 7px">&nbsp;</i>
+</p>
+</td>
+</tr>
+</table>
+</td>
+<td align="right" valign="top" height="33" style="height: 33px; padding: 8px 8px 8px 0">
+</td>
+</tr>
+<tr>
+<td class="h00 padb35p" colspan="3" height="93" style="height: 93px" role="img" aria-label="Photo of a Home"></td>
+</tr>
+<tr>
+<td colspan="3" align="right" valign="bottom" height="24" style="height: 24px; padding: 8px">
+</td>
+</tr>
+</table>
+</a>
+<!--[if gte mso 9]>
+</v:textbox>
+</v:fill>
+</v:rect>
+</v:image>
+<![endif]-->
+</th>
+<th class="stackCellWrap w100p" align="left" valign="top" style="width: 254px">
+<a href="https://click.mail.zillow.com/f/a/REDACTED?target=https%3A%2F%2Fwww.zillow.com%2Frouting%2Femail%2Fproperty-notifications%2Fzpid_target%2F463762856_zpid%2FX1-REDACTED%2F%3Fz%26rtoken%3DREDACTED" style="text-decoration: none">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+<tr>
+<td class="hauto pad08" align="left" valign="top" height="172" style="height: 172px; padding: 8px 8px 4px 12px; font-weight: 400">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0">
+<tr>
+<td valign="middle">
+<h5 class="font20" style="display: inline-block; font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-size: 16px; line-height: 24px; font-weight: 700; color: #2a2a33; margin: 0; padding: 0">$4,500/mo</h5>
+</td>
+</tr>
+</table>
+<p style="font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-size: 14px; line-height: 24px; color: #2a2a33; margin: 0; padding: 0">
+<b>4</b>&nbsp;<abbr title="bedrooms" style="text-decoration: none">bd</abbr>
+<span style="color: #d1d1d5"> | </span>
+<b>2</b>&nbsp;<abbr title="bathrooms" style="text-decoration: none">ba</abbr>
+<span style="color: #d1d1d5"> | </span>
+<b>--</b>&nbsp;<abbr title="square feet" style="text-decoration: none">sqft</abbr>
+<span style="color: #d1d1d5"> | </span>
+<span style="white-space: nowrap">Pets</span>
+</p>
+<p style="font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-size: 14px; line-height: 20px; color: #2a2a33; margin: 0; padding: 0">503 W 149th St #7B, New York, NY</p>
+<p style="font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-size: 10px; line-height: 16px; color: #596b82; margin: 2px 0 0 0; padding: 0">Listing by: Expansion Central Development LLC</p>
+</td>
+</tr>
+</table>
+</a>
+</th>
+</tr>
+</table>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="font-size: 0px; line-height: 24px">&nbsp;</td></tr></table>
+
+<table role="presentation" class="mw504 w100p dmBorderGray500 dmBgGray700" align="center" cellpadding="0" cellspacing="0" border="0" style="width: 504px; border: 1px solid #d1d1d5; border-radius: 4px; mso-border-alt: 0; background-color: #ffffff">
+<tr>
+<th class="stackCellWrap dmBgGray600 borderRadiusTop" align="center" background="https://photos.zillowstatic.com/fp/bfdfe6634d2acaf7e19d500b7c879afd-p_i.jpg" style="background-repeat: no-repeat; background-position: center; background-size: cover; border-radius: 4px 0px 0px 4px; background-color: #f1f1f4">
+<!--[if gte mso 9]>
+<v:image xmlns:v="urn:schemas-microsoft-com:vml" fill="true" stroke="false" style="border: 0px; display: inline-block; width: 250px; height: 184px;" src="https://photos.zillowstatic.com/fp/bfdfe6634d2acaf7e19d500b7c879afd-p_i.jpg" />
+<v:rect xmlns:v="urn:schemas-microsoft-com:vml" fill="true" stroke="false" style="border: 0px; display: inline-block; position: absolute; width: 250px; height: 184px;" href="https://www.zillow.com/routing/email/property-notifications/zpid_target/463762641_zpid/X1-REDACTED/?z&rtoken=REDACTED&utm_campaign=emo-instantsearchdigest-rental&utm_source=email&utm_term=REDACTED&utm_medium=email&utm_content=forrentimage" data-msys-linkname="emo-instantsearchdigest-rental-forrentimage">
+<v:fill opacity="0%" color="#d1d1d5" />
+<v:textbox inset="0,0,0,0">
+<![endif]-->
+<a href="https://click.mail.zillow.com/f/a/REDACTED?target=https%3A%2F%2Fwww.zillow.com%2Frouting%2Femail%2Fproperty-notifications%2Fzpid_target%2F463762641_zpid%2FX1-REDACTED%2F%3Fz%26rtoken%3DREDACTED" style="text-decoration: none">
+<table role="presentation" class="w100p" align="center" cellpadding="0" cellspacing="0" border="0" width="248" style="width: 248px">
+<tr>
+<td width="8" style="font-size: 0px; line-height: 0px">&nbsp;</td>
+<td align="left" valign="top" height="33" style="height: 33px; padding: 8px 0">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0">
+<tr>
+<td align="center" valign="top" height="25">
+<p class="badge label" style="background-color: #f9f9fb; border-radius: 4px; font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-weight: 700; font-size: 12px; line-height: 15px; color: #2a2a33; mso-border-alt: 0; mso-padding-alt: 0; margin: 0; padding: 1px 0">
+<i style="letter-spacing: 4px; mso-text-raise: 6px">&nbsp;</i>
+<span class="dot dmTxtPurple300" style="font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-weight: 700; line-height: 16px; letter-spacing: 1px; color: #b375ff; mso-text-raise: 3px">&#9679;&nbsp;</span><span class="indicatorText dmTxtGray600" style="font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-weight: 700; mso-text-raise: 2px; vertical-align: 1px">For rent</span>
+<i style="letter-spacing: 4px; mso-text-raise: 6px">&nbsp;</i>
+</p>
+</td>
+<td width="4" style="font-size: 0px; line-height: 0px">&nbsp;</td>
+<td align="center" valign="top" height="25">
+<p class="badge status" style="background-color: #db3a00; border-radius: 4px; font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-weight: 700; font-size: 12px; line-height: 15px; color: #ffffff; mso-border-alt: 0; mso-padding-alt: 0; margin: 0; padding: 3px 0 2px 0">
+<i style="letter-spacing: 4px; mso-text-raise: 7px">&nbsp;</i>
+<span style="font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-weight: 700; mso-text-raise: 4px">New</span>
+<i style="letter-spacing: 4px; mso-text-raise: 7px">&nbsp;</i>
+</p>
+</td>
+</tr>
+</table>
+</td>
+<td align="right" valign="top" height="33" style="height: 33px; padding: 8px 8px 8px 0">
+</td>
+</tr>
+<tr>
+<td class="h00 padb35p" colspan="3" height="93" style="height: 93px" role="img" aria-label="Photo of a Home"></td>
+</tr>
+<tr>
+<td colspan="3" align="right" valign="bottom" height="24" style="height: 24px; padding: 8px">
+</td>
+</tr>
+</table>
+</a>
+<!--[if gte mso 9]>
+</v:textbox>
+</v:fill>
+</v:rect>
+</v:image>
+<![endif]-->
+</th>
+<th class="stackCellWrap w100p" align="left" valign="top" style="width: 254px">
+<a href="https://click.mail.zillow.com/f/a/REDACTED?target=https%3A%2F%2Fwww.zillow.com%2Frouting%2Femail%2Fproperty-notifications%2Fzpid_target%2F463762641_zpid%2FX1-REDACTED%2F%3Fz%26rtoken%3DREDACTED" style="text-decoration: none">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+<tr>
+<td class="hauto pad08" align="left" valign="top" height="172" style="height: 172px; padding: 8px 8px 4px 12px; font-weight: 400">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0">
+<tr>
+<td valign="middle">
+<h5 class="font20" style="display: inline-block; font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-size: 16px; line-height: 24px; font-weight: 700; color: #2a2a33; margin: 0; padding: 0">$3,995/mo</h5>
+</td>
+</tr>
+</table>
+<p style="font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-size: 14px; line-height: 24px; color: #2a2a33; margin: 0; padding: 0">
+<b>3</b>&nbsp;<abbr title="bedrooms" style="text-decoration: none">bd</abbr>
+<span style="color: #d1d1d5"> | </span>
+<b>2</b>&nbsp;<abbr title="bathrooms" style="text-decoration: none">ba</abbr>
+<span style="color: #d1d1d5"> | </span>
+<b>--</b>&nbsp;<abbr title="square feet" style="text-decoration: none">sqft</abbr>
+<span style="color: #d1d1d5"> | </span>
+<span style="white-space: nowrap">Pets</span>
+</p>
+<p style="font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-size: 14px; line-height: 20px; color: #2a2a33; margin: 0; padding: 0">2245 Adam C Powell Blvd #5EE, New York, NY</p>
+<p style="font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-size: 10px; line-height: 16px; color: #596b82; margin: 2px 0 0 0; padding: 0">Listing by: New and Modern Group LLC</p>
+</td>
+</tr>
+</table>
+</a>
+</th>
+</tr>
+</table>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="font-size: 0px; line-height: 24px">&nbsp;</td></tr></table>
+
+<table role="presentation" class="mw504 w100p dmBorderGray500 dmBgGray700" align="center" cellpadding="0" cellspacing="0" border="0" style="width: 504px; border: 1px solid #d1d1d5; border-radius: 4px; mso-border-alt: 0; background-color: #ffffff">
+<tr>
+<th class="stackCellWrap dmBgGray600 borderRadiusTop" align="center" background="https://photos.zillowstatic.com/fp/cb01c41185ae33e5379cac41be1c3224-p_i.jpg" style="background-repeat: no-repeat; background-position: center; background-size: cover; border-radius: 4px 0px 0px 4px; background-color: #f1f1f4">
+<!--[if gte mso 9]>
+<v:image xmlns:v="urn:schemas-microsoft-com:vml" fill="true" stroke="false" style="border: 0px; display: inline-block; width: 250px; height: 184px;" src="https://photos.zillowstatic.com/fp/cb01c41185ae33e5379cac41be1c3224-p_i.jpg" />
+<v:rect xmlns:v="urn:schemas-microsoft-com:vml" fill="true" stroke="false" style="border: 0px; display: inline-block; position: absolute; width: 250px; height: 184px;" href="https://www.zillow.com/routing/email/property-notifications/zpid_target/2056522176_zpid/X1-REDACTED/?z&rtoken=REDACTED&utm_campaign=emo-instantsearchdigest-rental&utm_source=email&utm_term=REDACTED&utm_medium=email&utm_content=forrentimage" data-msys-linkname="emo-instantsearchdigest-rental-forrentimage">
+<v:fill opacity="0%" color="#d1d1d5" />
+<v:textbox inset="0,0,0,0">
+<![endif]-->
+<a href="https://click.mail.zillow.com/f/a/REDACTED?target=https%3A%2F%2Fwww.zillow.com%2Frouting%2Femail%2Fproperty-notifications%2Fzpid_target%2F2056522176_zpid%2FX1-REDACTED%2F%3Fz%26rtoken%3DREDACTED" style="text-decoration: none">
+<table role="presentation" class="w100p" align="center" cellpadding="0" cellspacing="0" border="0" width="248" style="width: 248px">
+<tr>
+<td width="8" style="font-size: 0px; line-height: 0px">&nbsp;</td>
+<td align="left" valign="top" height="33" style="height: 33px; padding: 8px 0">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0">
+<tr>
+<td align="center" valign="top" height="25">
+<p class="badge label" style="background-color: #f9f9fb; border-radius: 4px; font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-weight: 700; font-size: 12px; line-height: 15px; color: #2a2a33; mso-border-alt: 0; mso-padding-alt: 0; margin: 0; padding: 1px 0">
+<i style="letter-spacing: 4px; mso-text-raise: 6px">&nbsp;</i>
+<span class="dot dmTxtPurple300" style="font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-weight: 700; line-height: 16px; letter-spacing: 1px; color: #b375ff; mso-text-raise: 3px">&#9679;&nbsp;</span><span class="indicatorText dmTxtGray600" style="font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-weight: 700; mso-text-raise: 2px; vertical-align: 1px">For rent</span>
+<i style="letter-spacing: 4px; mso-text-raise: 6px">&nbsp;</i>
+</p>
+</td>
+<td width="4" style="font-size: 0px; line-height: 0px">&nbsp;</td>
+<td align="center" valign="top" height="25">
+<p class="badge status" style="background-color: #db3a00; border-radius: 4px; font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-weight: 700; font-size: 12px; line-height: 15px; color: #ffffff; mso-border-alt: 0; mso-padding-alt: 0; margin: 0; padding: 3px 0 2px 0">
+<i style="letter-spacing: 4px; mso-text-raise: 7px">&nbsp;</i>
+<span style="font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-weight: 700; mso-text-raise: 4px">New</span>
+<i style="letter-spacing: 4px; mso-text-raise: 7px">&nbsp;</i>
+</p>
+</td>
+</tr>
+</table>
+</td>
+<td align="right" valign="top" height="33" style="height: 33px; padding: 8px 8px 8px 0">
+</td>
+</tr>
+<tr>
+<td class="h00 padb35p" colspan="3" height="93" style="height: 93px" role="img" aria-label="Photo of a Home"></td>
+</tr>
+<tr>
+<td colspan="3" align="right" valign="bottom" height="24" style="height: 24px; padding: 8px">
+</td>
+</tr>
+</table>
+</a>
+<!--[if gte mso 9]>
+</v:textbox>
+</v:fill>
+</v:rect>
+</v:image>
+<![endif]-->
+</th>
+<th class="stackCellWrap w100p" align="left" valign="top" style="width: 254px">
+<a href="https://click.mail.zillow.com/f/a/REDACTED?target=https%3A%2F%2Fwww.zillow.com%2Frouting%2Femail%2Fproperty-notifications%2Fzpid_target%2F2056522176_zpid%2FX1-REDACTED%2F%3Fz%26rtoken%3DREDACTED" style="text-decoration: none">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+<tr>
+<td class="hauto pad08" align="left" valign="top" height="172" style="height: 172px; padding: 8px 8px 4px 12px; font-weight: 400">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0">
+<tr>
+<td valign="middle">
+<h5 class="font20" style="display: inline-block; font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-size: 16px; line-height: 24px; font-weight: 700; color: #2a2a33; margin: 0; padding: 0">$4,250/mo</h5>
+</td>
+</tr>
+</table>
+<p style="font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-size: 14px; line-height: 24px; color: #2a2a33; margin: 0; padding: 0">
+<b>3</b>&nbsp;<abbr title="bedrooms" style="text-decoration: none">bd</abbr>
+<span style="color: #d1d1d5"> | </span>
+<b>2</b>&nbsp;<abbr title="bathrooms" style="text-decoration: none">ba</abbr>
+<span style="color: #d1d1d5"> | </span>
+<b>--</b>&nbsp;<abbr title="square feet" style="text-decoration: none">sqft</abbr>
+<span style="color: #d1d1d5"> | </span>
+<span style="white-space: nowrap">Pets</span>
+</p>
+<p style="font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-size: 14px; line-height: 20px; color: #2a2a33; margin: 0; padding: 0">69 Pinehurst Ave APT 3D, New York, NY</p>
+<p style="font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-size: 10px; line-height: 16px; color: #596b82; margin: 2px 0 0 0; padding: 0">Listing by: Amga Realty</p>
+</td>
+</tr>
+</table>
+</a>
+</th>
+</tr>
+</table>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="font-size: 0px; line-height: 24px">&nbsp;</td></tr></table>
+
+<table role="presentation" class="mw504 w100p dmBorderGray500 dmBgGray700" align="center" cellpadding="0" cellspacing="0" border="0" style="width: 504px; border: 1px solid #d1d1d5; border-radius: 4px; mso-border-alt: 0; background-color: #ffffff">
+<tr>
+<th class="stackCellWrap dmBgGray600 borderRadiusTop" align="center" background="https://photos.zillowstatic.com/fp/c1534525acd1f4b8747f2fe46588c430-p_i.jpg" style="background-repeat: no-repeat; background-position: center; background-size: cover; border-radius: 4px 0px 0px 4px; background-color: #f1f1f4">
+<!--[if gte mso 9]>
+<v:image xmlns:v="urn:schemas-microsoft-com:vml" fill="true" stroke="false" style="border: 0px; display: inline-block; width: 250px; height: 184px;" src="https://photos.zillowstatic.com/fp/c1534525acd1f4b8747f2fe46588c430-p_i.jpg" />
+<v:rect xmlns:v="urn:schemas-microsoft-com:vml" fill="true" stroke="false" style="border: 0px; display: inline-block; position: absolute; width: 250px; height: 184px;" href="https://www.zillow.com/routing/email/property-notifications/zpid_target/2112603696_zpid/X1-REDACTED/?z&rtoken=REDACTED&utm_campaign=emo-instantsearchdigest-rental&utm_source=email&utm_term=REDACTED&utm_medium=email&utm_content=forrentimage" data-msys-linkname="emo-instantsearchdigest-rental-forrentimage">
+<v:fill opacity="0%" color="#d1d1d5" />
+<v:textbox inset="0,0,0,0">
+<![endif]-->
+<a href="https://click.mail.zillow.com/f/a/REDACTED?target=https%3A%2F%2Fwww.zillow.com%2Frouting%2Femail%2Fproperty-notifications%2Fzpid_target%2F2112603696_zpid%2FX1-REDACTED%2F%3Fz%26rtoken%3DREDACTED" style="text-decoration: none">
+<table role="presentation" class="w100p" align="center" cellpadding="0" cellspacing="0" border="0" width="248" style="width: 248px">
+<tr>
+<td width="8" style="font-size: 0px; line-height: 0px">&nbsp;</td>
+<td align="left" valign="top" height="33" style="height: 33px; padding: 8px 0">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0">
+<tr>
+<td align="center" valign="top" height="25">
+<p class="badge label" style="background-color: #f9f9fb; border-radius: 4px; font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-weight: 700; font-size: 12px; line-height: 15px; color: #2a2a33; mso-border-alt: 0; mso-padding-alt: 0; margin: 0; padding: 1px 0">
+<i style="letter-spacing: 4px; mso-text-raise: 6px">&nbsp;</i>
+<span class="dot dmTxtPurple300" style="font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-weight: 700; line-height: 16px; letter-spacing: 1px; color: #b375ff; mso-text-raise: 3px">&#9679;&nbsp;</span><span class="indicatorText dmTxtGray600" style="font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-weight: 700; mso-text-raise: 2px; vertical-align: 1px">For rent</span>
+<i style="letter-spacing: 4px; mso-text-raise: 6px">&nbsp;</i>
+</p>
+</td>
+<td width="4" style="font-size: 0px; line-height: 0px">&nbsp;</td>
+<td align="center" valign="top" height="25">
+<p class="badge status" style="background-color: #db3a00; border-radius: 4px; font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-weight: 700; font-size: 12px; line-height: 15px; color: #ffffff; mso-border-alt: 0; mso-padding-alt: 0; margin: 0; padding: 3px 0 2px 0">
+<i style="letter-spacing: 4px; mso-text-raise: 7px">&nbsp;</i>
+<span style="font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-weight: 700; mso-text-raise: 4px">New</span>
+<i style="letter-spacing: 4px; mso-text-raise: 7px">&nbsp;</i>
+</p>
+</td>
+</tr>
+</table>
+</td>
+<td align="right" valign="top" height="33" style="height: 33px; padding: 8px 8px 8px 0">
+</td>
+</tr>
+<tr>
+<td class="h00 padb35p" colspan="3" height="93" style="height: 93px" role="img" aria-label="Photo of a Home"></td>
+</tr>
+<tr>
+<td colspan="3" align="right" valign="bottom" height="24" style="height: 24px; padding: 8px">
+</td>
+</tr>
+</table>
+</a>
+<!--[if gte mso 9]>
+</v:textbox>
+</v:fill>
+</v:rect>
+</v:image>
+<![endif]-->
+</th>
+<th class="stackCellWrap w100p" align="left" valign="top" style="width: 254px">
+<a href="https://click.mail.zillow.com/f/a/REDACTED?target=https%3A%2F%2Fwww.zillow.com%2Frouting%2Femail%2Fproperty-notifications%2Fzpid_target%2F2112603696_zpid%2FX1-REDACTED%2F%3Fz%26rtoken%3DREDACTED" style="text-decoration: none">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+<tr>
+<td class="hauto pad08" align="left" valign="top" height="172" style="height: 172px; padding: 8px 8px 4px 12px; font-weight: 400">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0">
+<tr>
+<td valign="middle">
+<h5 class="font20" style="display: inline-block; font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-size: 16px; line-height: 24px; font-weight: 700; color: #2a2a33; margin: 0; padding: 0">$5,000/mo</h5>
+</td>
+</tr>
+</table>
+<p style="font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-size: 14px; line-height: 24px; color: #2a2a33; margin: 0; padding: 0">
+<b>2</b>&nbsp;<abbr title="bedrooms" style="text-decoration: none">bd</abbr>
+<span style="color: #d1d1d5"> | </span>
+<b>2</b>&nbsp;<abbr title="bathrooms" style="text-decoration: none">ba</abbr>
+<span style="color: #d1d1d5"> | </span>
+<b>--</b>&nbsp;<abbr title="square feet" style="text-decoration: none">sqft</abbr>
+<span style="color: #d1d1d5"> | </span>
+<span style="white-space: nowrap">Pets</span>
+</p>
+<p style="font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-size: 14px; line-height: 20px; color: #2a2a33; margin: 0; padding: 0">473 Central Park W APT 3C, New York, NY</p>
+<p style="font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-size: 10px; line-height: 16px; color: #596b82; margin: 2px 0 0 0; padding: 0">Listing by: 346 Realty Group LLC</p>
+</td>
+</tr>
+</table>
+</a>
+</th>
+</tr>
+</table>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="font-size: 0px; line-height: 24px">&nbsp;</td></tr></table>
+
+<table role="presentation" class="mw504 w100p dmBorderGray500 dmBgGray700" align="center" cellpadding="0" cellspacing="0" border="0" style="width: 504px; border: 1px solid #d1d1d5; border-radius: 4px; mso-border-alt: 0; background-color: #ffffff">
+<tr>
+<th class="stackCellWrap dmBgGray600 borderRadiusTop" align="center" background="https://photos.zillowstatic.com/fp/96f2969e4ee830d2516ef59c82f8fe13-p_i.jpg" style="background-repeat: no-repeat; background-position: center; background-size: cover; border-radius: 4px 0px 0px 4px; background-color: #f1f1f4">
+<!--[if gte mso 9]>
+<v:image xmlns:v="urn:schemas-microsoft-com:vml" fill="true" stroke="false" style="border: 0px; display: inline-block; width: 250px; height: 184px;" src="https://photos.zillowstatic.com/fp/96f2969e4ee830d2516ef59c82f8fe13-p_i.jpg" />
+<v:rect xmlns:v="urn:schemas-microsoft-com:vml" fill="true" stroke="false" style="border: 0px; display: inline-block; position: absolute; width: 250px; height: 184px;" href="https://www.zillow.com/routing/email/property-notifications/zpid_target/2087594932_zpid/X1-REDACTED/?z&rtoken=REDACTED&utm_campaign=emo-instantsearchdigest-rental&utm_source=email&utm_term=REDACTED&utm_medium=email&utm_content=forrentimage" data-msys-linkname="emo-instantsearchdigest-rental-forrentimage">
+<v:fill opacity="0%" color="#d1d1d5" />
+<v:textbox inset="0,0,0,0">
+<![endif]-->
+<a href="https://click.mail.zillow.com/f/a/REDACTED?target=https%3A%2F%2Fwww.zillow.com%2Frouting%2Femail%2Fproperty-notifications%2Fzpid_target%2F2087594932_zpid%2FX1-REDACTED%2F%3Fz%26rtoken%3DREDACTED" style="text-decoration: none">
+<table role="presentation" class="w100p" align="center" cellpadding="0" cellspacing="0" border="0" width="248" style="width: 248px">
+<tr>
+<td width="8" style="font-size: 0px; line-height: 0px">&nbsp;</td>
+<td align="left" valign="top" height="33" style="height: 33px; padding: 8px 0">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0">
+<tr>
+<td align="center" valign="top" height="25">
+<p class="badge label" style="background-color: #f9f9fb; border-radius: 4px; font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-weight: 700; font-size: 12px; line-height: 15px; color: #2a2a33; mso-border-alt: 0; mso-padding-alt: 0; margin: 0; padding: 1px 0">
+<i style="letter-spacing: 4px; mso-text-raise: 6px">&nbsp;</i>
+<span class="dot dmTxtPurple300" style="font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-weight: 700; line-height: 16px; letter-spacing: 1px; color: #b375ff; mso-text-raise: 3px">&#9679;&nbsp;</span><span class="indicatorText dmTxtGray600" style="font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-weight: 700; mso-text-raise: 2px; vertical-align: 1px">For rent</span>
+<i style="letter-spacing: 4px; mso-text-raise: 6px">&nbsp;</i>
+</p>
+</td>
+<td width="4" style="font-size: 0px; line-height: 0px">&nbsp;</td>
+<td align="center" valign="top" height="25">
+<p class="badge status" style="background-color: #db3a00; border-radius: 4px; font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-weight: 700; font-size: 12px; line-height: 15px; color: #ffffff; mso-border-alt: 0; mso-padding-alt: 0; margin: 0; padding: 3px 0 2px 0">
+<i style="letter-spacing: 4px; mso-text-raise: 7px">&nbsp;</i>
+<span style="font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-weight: 700; mso-text-raise: 4px">New</span>
+<i style="letter-spacing: 4px; mso-text-raise: 7px">&nbsp;</i>
+</p>
+</td>
+</tr>
+</table>
+</td>
+<td align="right" valign="top" height="33" style="height: 33px; padding: 8px 8px 8px 0">
+</td>
+</tr>
+<tr>
+<td class="h00 padb35p" colspan="3" height="93" style="height: 93px" role="img" aria-label="Photo of a Home"></td>
+</tr>
+<tr>
+<td colspan="3" align="right" valign="bottom" height="24" style="height: 24px; padding: 8px">
+</td>
+</tr>
+</table>
+</a>
+<!--[if gte mso 9]>
+</v:textbox>
+</v:fill>
+</v:rect>
+</v:image>
+<![endif]-->
+</th>
+<th class="stackCellWrap w100p" align="left" valign="top" style="width: 254px">
+<a href="https://click.mail.zillow.com/f/a/REDACTED?target=https%3A%2F%2Fwww.zillow.com%2Frouting%2Femail%2Fproperty-notifications%2Fzpid_target%2F2087594932_zpid%2FX1-REDACTED%2F%3Fz%26rtoken%3DREDACTED" style="text-decoration: none">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+<tr>
+<td class="hauto pad08" align="left" valign="top" height="172" style="height: 172px; padding: 8px 8px 4px 12px; font-weight: 400">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0">
+<tr>
+<td valign="middle">
+<h5 class="font20" style="display: inline-block; font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-size: 16px; line-height: 24px; font-weight: 700; color: #2a2a33; margin: 0; padding: 0">$4,650/mo</h5>
+</td>
+</tr>
+</table>
+<p style="font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-size: 14px; line-height: 24px; color: #2a2a33; margin: 0; padding: 0">
+<b>2</b>&nbsp;<abbr title="bedrooms" style="text-decoration: none">bd</abbr>
+<span style="color: #d1d1d5"> | </span>
+<b>2</b>&nbsp;<abbr title="bathrooms" style="text-decoration: none">ba</abbr>
+<span style="color: #d1d1d5"> | </span>
+<b>--</b>&nbsp;<abbr title="square feet" style="text-decoration: none">sqft</abbr>
+<span style="color: #d1d1d5"> | </span>
+<span style="white-space: nowrap">Pets</span>
+</p>
+<p style="font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-size: 14px; line-height: 20px; color: #2a2a33; margin: 0; padding: 0">415 W 47th St APT 1W, New York, NY</p>
+<p style="font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-size: 10px; line-height: 16px; color: #596b82; margin: 2px 0 0 0; padding: 0">Listing by: C2R Management LLC</p>
+</td>
+</tr>
+</table>
+</a>
+</th>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+<tr>
+<td align="center" style="padding: 0px 20px">
+
+
+<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="font-size: 0px; line-height: 24px">&nbsp;</td></tr></table>
+
+<a class="lh13 ctaPrimary" href="https://click.mail.zillow.com/f/a/REDACTED?target=https%3A%2F%2Fwww.zillow.com%2Frouting%2Femail%2Fproperty-notifications%2Fview-all_target%2FX1-REDACTED%2F%3Frtoken%3DREDACTED"  style="display: inline-block; line-height: 17px; margin: 0; mso-padding-alt: 0; text-align: center; text-decoration: none; width: auto; border-radius: 4px; border: 1px solid #006aff; mso-border-alt: 0; padding: 12px 0; background-color: #006aff; font-size: 16px; color: #ffffff"><i style="letter-spacing: 14px; mso-text-raise: 20px">&nbsp;</i><span style="margin: 0; font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-weight: 700; mso-text-raise: 10px">See all matching&nbsp;results
+</span><i style="letter-spacing: 14px">&nbsp;</i></a>
+
+
+<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="font-size: 0px; line-height: 48px">&nbsp;</td></tr></table>
+
+<!--[if !mso]><! -->
+<table role="presentation" class="gmailOnly w100p" width="600" cellpadding="0" cellspacing="0" border="0" style="background-color: #001751; display: none">
+<tr>
+<td align="center" style="padding: 0px 20px">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="font-size: 0px; line-height: 32px">&nbsp;</td></tr></table>
+
+<table role="presentation" class="mw504 w100p" cellpadding="0" cellspacing="0" border="0" style="width: 504px">
+<tr>
+<td align="center">
+<strong style="font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-weight: 700; font-size: 16px; line-height: 24px; color: #ffffff; margin: 0; padding: 0">Never miss your Zillow alerts
+</strong>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="font-size: 0px; line-height: 8px">&nbsp;</td></tr></table>
+<p class="showDesktopOnly" style="font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-weight: 400; font-size: 16px; line-height: 24px; color: #ffffff; margin: 0; padding: 0">To make sure updates land where you&rsquo;ll see them, drag and drop your Zillow emails into your Inbox&rsquo;s <strong>Primary</strong> tab.
+</p>
+<p class="showMobileOnly" style="display: none; font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-weight: 400; font-size: 14px; line-height: 24px; color: #ffffff; margin: 0; padding: 0">Tap the three-dot <strong>More</strong> icon at the top of this screen, choose <strong>Move</strong>, then <strong>Primary</strong>.
+</p>
+</td>
+</tr>
+</table>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="font-size: 0px; line-height: 32px">&nbsp;</td></tr></table>
+</td>
+</tr>
+</table>
+<!--<![endif]-->
+<table role="presentation" class="w100p" cellpadding="0" cellspacing="0" border="0" style="width: 600px">
+<tr>
+<td class="dmBorderGray500" style="border-bottom: 1px solid #d1d1d5; font-size: 0; height: 0; line-height: 0; mso-line-height-rule: exactly">&nbsp;</td>
+</tr>
+</table>
+
+<table role="presentation" class="mw600 w100p" cellpadding="0" cellspacing="0" border="0" style="width: 600px">
+<tr>
+<td align="center" style="padding: 0px 20px">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="font-size: 0px; line-height: 16px">&nbsp;</td></tr></table>
+
+<address style="font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-size: 12px; line-height: 16px; color: #54545a; font-style: normal; text-align: center; margin: 0; padding: 0">
+<a style="color: #54545a; text-decoration: none; cursor: text">
+Zillow, Inc.<br />
+1301 Second Avenue, Floor 36<br />
+Seattle, WA 98101<br />
+&copy;2006&ndash;2026
+</a>
+</address>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="font-size: 0px; line-height: 16px">&nbsp;</td></tr></table>
+
+<small style="font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-weight: 400; font-size: 12px; line-height: 16px; color: #54545a; margin: 0; padding: 0">Help improve your email experience!
+<a class="txtLinkPrimary" href="https://click.mail.zillow.com/f/web/ygafFP0ezxNX6NXP9VEW2w~~/AAAAARA~/yfNSbUnHtg8PHZcEJTIsmCYqdRlhzZEzVFI7Y3rV4hyWPc0gai1AGcv-tOEQiLMYNzy1xUoaTv7ZouDq2kMS1cGPMq-PA_fY-ckSIeP7tyoWalMLxDaYMlZ3_HfvqjcJ-h6HKMWo57S7udQFCoy3rg~~?target=https%3A%2F%2Fwww.zillow.com%2Femail%2Ffeedback%3Femail_campaign%3Demo-instantsearchdigest-rental%26message_id%3Durn%253Acmp%253A20260710-593ef1a1-f923-42f0-ad41-db3f881a2b43%26rtoken%3DREDACTED" style="color: #0d4599; font-weight: 700; text-decoration: underline">Share&nbsp;your&nbsp;feedback
+</a></small>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="font-size: 0px; line-height: 16px">&nbsp;</td></tr></table>
+
+<small style="font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-weight: 400; font-size: 12px; line-height: 16px; color: #54545a; margin: 0; padding: 0"><a class="txtLinkSecondary" href="https://click.mail.zillow.com/f/a/REDACTED?target=https%3A%2F%2Fwww.zillowgroup.com%2Fzg-privacy-policy%2F%3Frtoken%3DREDACTED"  style="color: #0d4599; font-weight: 700; text-decoration: none">Privacy&nbsp;policy</a>
+&nbsp;|&nbsp;
+<a class="txtLinkSecondary" href="https://click.mail.zillow.com/f/a/REDACTED?target=https%3A%2F%2Fwww.zillow.com%2Femail%2Funsubscribe%3FencodedZuid%3DX1-REDACTED%26encodedEnrollmentId%3DX1-REDACTED%26subscriptionType%3Dsaved_search%26rtoken%3DREDACTED"  style="color: #0d4599; font-weight: 700; text-decoration: none">Unsubscribe&nbsp;from&nbsp;this&nbsp;email</a>
+&nbsp;|&nbsp;
+<a class="txtLinkSecondary" href="https://click.mail.zillow.com/f/a/REDACTED?target=https%3A%2F%2Fwww.zillow.com%2Fmyzillow%2Fnotifications%3Frtoken%3DREDACTED"  style="color: #0d4599; font-weight: 700; text-decoration: none">Update&nbsp;your&nbsp;preferences</a>
+&nbsp;|&nbsp;
+<a class="txtLinkSecondary" href="https://click.mail.zillow.com/f/a/REDACTED?target=https%3A%2F%2Fwww.zillow.com%2Fsearch%2FSwitchEmailFrequency.htm%3Fid%3DX1-REDACTED%26ins%3Dfalse%26rtoken%3DREDACTED"  style="color: #0d4599; font-weight: 700; text-decoration: none">Switch to daily</a>
+</small>
+
+</td>
+</tr>
+</table>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="font-size: 0px; line-height: 24px">&nbsp;</td></tr></table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+
+<img border="0" width="1" height="1" alt="" src="https://click.mail.zillow.com/q/Nzpa8M0a68Y_Nst4FG0mng~~/AAAAARA~/y_szx51vg9qfEhIsyzt_9s8Qu-5Au-KZtTHbwrZINALBxvRTVehF4_cPT_WgJSfGFuLNMqKNl_P7dvxhxJd55A~~">
+</body>
+</html>

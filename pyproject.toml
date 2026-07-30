@@ -1,0 +1,44 @@
+[project]
+name = "rental-inbox"
+version = "1.0.0"
+description = "Your StreetEasy & Zillow alert emails + Craigslist, turned into one ranked, mapped NYC apartment dashboard"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+keywords = ["nyc", "apartments", "streeteasy", "zillow", "craigslist", "rental"]
+classifiers = [
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "License :: OSI Approved :: MIT License",
+    "Environment :: Web Environment",
+]
+dependencies = [
+    "fastapi>=0.110",
+    "uvicorn>=0.29",
+]
+
+[project.urls]
+Homepage = "https://github.com/osaidd/rental-inbox"
+Issues = "https://github.com/osaidd/rental-inbox/issues"
+
+[project.scripts]
+rental-inbox = "rental_inbox.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/rental_inbox"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/src",
+    "/tests",
+    "/README.md",
+    "/LICENSE",
+    "/pyproject.toml",
+    "/config.example.toml",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "httpx>=0.27"]

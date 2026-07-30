@@ -1,0 +1,10 @@
+__pycache__/
+*.egg-info/
+.venv/
+data/
+config.toml
+.env
+uv.lock
+dist/
+
+.claude/

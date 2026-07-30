@@ -1,0 +1,55 @@
+# rental-inbox — copy to config.toml and edit. Everything is a knob.
+
+[imap]
+# Your Gmail address. The app password is read from the env var
+# RENTAL_INBOX_IMAP_PASS — NEVER put the password in this file.
+user = "you@gmail.com"
+host = "imap.gmail.com"
+mailbox = "INBOX"        # or a label you filter StreetEasy alerts into, e.g. "Apartments"
+since_days = 30          # how far back to scan for alert emails
+
+[hunt]
+move_in = "2026-09-01"   # listings available within ±3 weeks score best (alerts rarely include a date)
+no_fee_preferred = true
+# Geography: which parts of NYC to keep. Everything else is auto-archived.
+# boroughs = ["manhattan"]            # any of: manhattan bronx brooklyn queens staten_island
+# bounds = [40.70, -74.02, 40.80, -73.93]   # optional [south, west, north, east] box
+anchor = ""              # optional: an address that matters to you (work, partner…) —
+                         # every listing then shows its distance from here
+check_every_minutes = 30 # how often the open app re-checks your inbox (0 = off)
+
+# One [[search]] per apartment type. Each parsed listing is filed under the FIRST
+# search it matches (beds/baths/price); listings matching none are dropped.
+# This is how you filter StreetEasy's own alerts down further.
+[[search]]
+name = "one_two_br"
+max_price = 5000
+beds_min = 1
+beds_max = 2
+baths_min = 1
+
+[[search]]
+name = "studio"
+max_price = 3200
+beds_min = 0
+beds_max = 0
+baths_min = 1
+
+[areas]
+# tier1 neighborhoods score HIGH, tier2 MEDIUM, everything else LOW.
+tier1 = ["Chelsea", "Hell's Kitchen", "West Village", "Greenwich Village", "Gramercy", "Gramercy Park", "Flatiron", "NoMad", "Murray Hill", "Kips Bay", "Lenox Hill"]
+tier2 = ["East Village", "Lower East Side", "Upper West Side", "Upper East Side", "Manhattan Valley", "Financial District", "Tribeca", "SoHo"]
+
+[email]
+# Where the dashboard's "email saved" button sends your starred listings.
+# Sends over Gmail SMTP using the same app password (RENTAL_INBOX_IMAP_PASS).
+to = "you@gmail.com"
+
+[sources]
+# Non-email connectors, run on the same check cadence.
+craigslist = true    # keyless scrape of Craigslist Manhattan (polite, sequential)
+rentcast = true      # only activates when RENTAL_INBOX_RENTCAST_KEY is in .env
+                     # (free key: rentcast.io — 50 calls/mo; we pull once per day)
+new_per_check = 10   # scraped sources add at most this many NEW listings per
+                     # check, best-scored first (0 = unlimited). Keeps the table
+                     # digestible; known listings still get price/freshness updates.

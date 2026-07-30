@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NYC Apartment Hunt</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏠</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/leaflet.css">
+<link rel="stylesheet" href="/static/app.css">
+<script src="/static/leaflet.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="mark">NYC Apartment Hunt</span>
+    <span class="counts" id="counts"></span>
+    <span class="spacer"></span>
+    <div class="seg" id="seg">
+      <button id="segTable" class="on" onclick="setView('table')">Table</button>
+      <button id="segMap" onclick="setView('map')">Map</button>
+    </div>
+    <input id="q" placeholder="Search address, name, hood, notes…" oninput="onSearch()">
+    <span class="hlink" id="settingsLink" onclick="showSettings()">Settings</span>
+  </header>
+  <div class="fbar" id="fbar" style="display:none">
+    <select id="f_beds" onchange="onFilter()">
+      <option value="all">All beds</option><option value="0">Studio</option>
+      <option value="1">1 bed</option><option value="2">2+ beds</option>
+    </select>
+    <select id="f_pri" onchange="onFilter()">
+      <option value="all">Any priority</option><option value="high">High</option>
+      <option value="medium">Medium</option><option value="low">Low</option>
+    </select>
+    <select id="f_maxp" onchange="onFilter()">
+      <option value="any">Any price</option><option value="3000">≤ $3,000</option>
+      <option value="3600">≤ $3,600</option><option value="5000">≤ $5,000</option>
+    </select>
+    <select id="f_status" onchange="onFilter()">
+      <option value="active">Active</option><option value="saved">Saved only</option>
+      <option value="all">All incl. archived</option>
+    </select>
+    <select id="f_src" onchange="onFilter()">
+      <option value="all">All sources</option>
+      <option value="nocl">Hide Craigslist</option>
+      <option value="streeteasy">StreetEasy only</option>
+      <option value="zillow">Zillow only</option>
+      <option value="craigslist">Craigslist only</option>
+    </select>
+    <span class="shown" id="shown"></span>
+    <div class="right">
+      <button class="btn" onclick="exportCsv()" title="download the current filtered view">CSV</button>
+      <button class="btn" id="emailBtn" onclick="emailSaved()" disabled>Email ♥</button>
+      <button class="btn primary" id="pullBtn" onclick="pull()">Check now</button>
+      <button class="btn" id="mapToggle" onclick="toggleStrip()">Hide map ▴</button>
+    </div>
+  </div>
+  <div class="selbar" id="selbar" style="display:none">
+    <span id="selcount">0 selected</span>
+    <button class="btn danger" onclick="bulkArchive()">Archive selected</button>
+    <button class="btn" onclick="clearSel()">Clear</button>
+  </div>
+  <div class="banner" id="banner"></div>
+  <div class="flash" id="flash"></div>
+  <div id="body"></div>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>
