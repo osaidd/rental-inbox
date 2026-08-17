@@ -11,7 +11,20 @@ Your StreetEasy & Zillow alert emails + Craigslist, turned into one ranked, mapp
 
 ## Quickstart
 
-Needs Python 3.11+ and [uv](https://docs.astral.sh/uv/).
+The only prerequisite is [uv](https://docs.astral.sh/uv/) — it fetches a
+Python for you if the machine doesn't have one. Install it first:
+
+```bash
+# macOS / Linux
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+```powershell
+# Windows
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+```
+
+then restart your terminal (so `uv` is on PATH) and run:
 
 ```bash
 uvx rental-inbox
