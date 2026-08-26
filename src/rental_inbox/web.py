@@ -353,7 +353,7 @@ def pull():
         return JSONResponse({"error": mail_error}, status_code=400)
     _record_check(stats=stats, error=None)
     return {"stats": stats, "summary": ingest_mod.summary_line(stats),
-            "mail_error": mail_error}
+            "mail_error": mail_error, "user": imap.user}
 
 
 class Rate(BaseModel):

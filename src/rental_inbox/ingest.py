@@ -17,7 +17,8 @@ from .store import Store
 
 
 def empty_stats() -> dict:
-    return {"found": 0, "new": 0, "dup": 0, "skipped": 0, "high": 0, "medium": 0, "low": 0}
+    return {"found": 0, "new": 0, "dup": 0, "skipped": 0, "high": 0, "medium": 0,
+            "low": 0, "emails": 0}
 
 
 def merge_stats(a: dict, b: dict) -> dict:
@@ -130,7 +131,9 @@ def pull(cfg: Config, imap: Imap, store: Store, password=None, fetch=mail_mod.fe
     must not wipe which listings are fresh."""
     emails = fetch(imap, password=password)
     store.clear_new()
-    return ingest(cfg, store, emails, gates=gates)
+    stats = ingest(cfg, store, emails, gates=gates)
+    stats["emails"] = len(emails)
+    return stats
 
 
 def run_sources(cfg: Config, store: Store, enabled: dict, fetchers=None,

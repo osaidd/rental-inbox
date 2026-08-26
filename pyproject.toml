@@ -1,6 +1,6 @@
 [project]
 name = "rental-inbox"
-version = "1.0.0"
+version = "1.0.1"
 description = "Your StreetEasy & Zillow alert emails + Craigslist, turned into one ranked, mapped NYC apartment dashboard"
 requires-python = ">=3.11"
 license = { text = "MIT" }

@@ -161,3 +161,12 @@ def test_ingest_skips_outside_area_text(tmp_path):
     stats = ingest_listings(cfg, store, rows, gates=MN)
     assert stats["new"] == 1 and stats["skipped"] == 1
     assert store.active()[0]["address"] == "77 Clinton St"
+
+
+def test_pull_stats_count_emails_read(tmp_path):
+    cfg, imap = _cfg(tmp_path)
+    store = Store(tmp_path / "d.db")
+    stats = pull(cfg, imap, store, fetch=lambda im, password=None: [("streeteasy", FIXTURE)])
+    assert stats["emails"] == 1
+    stats = pull(cfg, imap, store, fetch=lambda im, password=None: [])
+    assert stats["emails"] == 0 and stats["found"] == 0

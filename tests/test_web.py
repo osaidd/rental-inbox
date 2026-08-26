@@ -452,3 +452,14 @@ def test_enforce_geo_archives_offenders(client):
     assert "1 Brooklyn Way" not in actives and "68 Bradhurst Ave" not in actives
     deleted = {r["address"] for r in store.deleted()}
     assert {"1 Brooklyn Way", "68 Bradhurst Ave"} <= deleted
+
+
+def test_pull_reports_emails_read_and_account(client, monkeypatch):
+    import rental_inbox.web as web
+    monkeypatch.setenv("RENTAL_INBOX_IMAP_PASS", "pw")
+    monkeypatch.setattr(web.ingest_mod, "pull",
+                        lambda cfg, imap, store, gates=None: dict(
+                            web.ingest_mod.empty_stats(), emails=7, found=3, new=2))
+    d = client.post("/api/pull").json()
+    assert d["stats"]["emails"] == 7
+    assert d["user"]        # the account whose inbox was searched

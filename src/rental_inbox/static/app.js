@@ -421,8 +421,22 @@ async function pull(){
     const r=await fetch("/api/pull",{method:"POST"});
     const d=await r.json();
     if(!r.ok) showErr(d.error||"Couldn't check your inbox.");
-    else { const n=d.stats.new;
-      showFlash(n ? `Found ${n} new listing${n===1?"":"s"}.` : "No new listings since last check.");
+    else {
+      const s=d.stats, n=s.new;
+      if (d.mail_error){
+        // email failed but scrapers still ran — never swallow the mail problem
+        showErr(d.mail_error);
+      } else if ((s.emails||0)===0){
+        showErr(`Checked ${d.user||"your Gmail"} — no StreetEasy or Zillow alert emails in the last 30 days. `+
+                `Alerts only arrive if you create a saved-search alert on streeteasy.com / zillow.com `+
+                `and it emails THIS address. (Craigslist still runs without email.)`);
+      }
+      const parts=[];
+      if (s.emails) parts.push(`read ${s.emails} alert email${s.emails===1?"":"s"}`);
+      parts.push(`${s.found} listing${s.found===1?"":"s"} found`);
+      parts.push(n ? `${n} new` : "0 new");
+      if (s.skipped) parts.push(`${s.skipped} outside your searches/area`);
+      showFlash(`Check done: ${parts.join(" · ")}.`);
       await load(); }
   }catch(e){ showErr(String(e)); }
   finally{ btn.disabled=false; btn.textContent="Check now"; }
