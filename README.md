@@ -14,24 +14,28 @@ Your StreetEasy & Zillow alert emails + Craigslist, turned into one ranked, mapp
 The only prerequisite is [uv](https://docs.astral.sh/uv/) — it fetches a
 Python for you if the machine doesn't have one. Install it first:
 
+**macOS / Linux — paste this whole block, that's the entire install:**
+
 ```bash
-# macOS / Linux
 curl -LsSf https://astral.sh/uv/install.sh | sh
+~/.local/bin/uvx rental-inbox
 ```
 
+(The full path skips the "restart your terminal" dance on first install.
+From any new terminal afterwards, plain `uvx rental-inbox` works.)
+
+**Windows:**
+
 ```powershell
-# Windows
 powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
 ```
 
-then restart your terminal (so `uv` is on PATH) and run:
+then open a new terminal and run `uvx rental-inbox`.
 
-```bash
-uvx rental-inbox
-```
-
-That creates `~/rental-inbox/` (config, database, plugin folder) and serves the
-dashboard at <http://127.0.0.1:8377> — open the URL it prints.
+That creates `~/rental-inbox/` (config, database, plugin folder), serves the
+dashboard at <http://127.0.0.1:8377>, and opens it in your browser by itself
+(`--no-browser` to skip; if the port is taken, the next free one is picked
+automatically).
 
 First run opens a four-step wizard: connect Gmail (skippable — Craigslist works
 without it), tick the boroughs you want and optionally drag a box on the map,
@@ -157,6 +161,27 @@ check. A commented `_template.py` is written into the folder on first run
 (files starting with `_` are ignored).
 
 Full guide, field reference and debugging: **[docs/plugins.md](docs/plugins.md)**.
+
+## Trying it with a different Gmail account
+
+Run a completely separate instance — its own config, database, and port —
+without touching your main one:
+
+```bash
+uvx rental-inbox --home ~/rental-inbox-test
+```
+
+The wizard will ask for that account's Gmail address and app password. Two
+things to know:
+
+- StreetEasy/Zillow only email alerts to the account where the saved search
+  was created. Log into those sites as the test account and set up alerts —
+  or simply **forward a few alert emails** to the test address; forwarded
+  alerts are picked up too.
+- After a check, the banner tells you exactly what happened ("read N alert
+  emails · M listings · K new"). If it says the inbox had zero alert emails,
+  the account isn't receiving alerts yet — that's an alert-setup issue, not
+  an app issue.
 
 ## FAQ
 

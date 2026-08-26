@@ -6,6 +6,9 @@ the folder on first run and the dashboard walks you through setup.
 """
 import argparse
 import os
+import socket
+import threading
+import webbrowser
 import shutil
 import sys
 import tempfile
@@ -24,6 +27,19 @@ PLUGIN_TEMPLATE = Path(__file__).parent / "plugin_template.py"
 DEFAULT_PORT = 8377
 
 
+def pick_port(want: int, tries: int = 20) -> int:
+    """The requested port, or the next free one — a second launch must not
+    die on 'address already in use' (the app may already be running)."""
+    for port in range(want, want + tries):
+        with socket.socket() as s:
+            try:
+                s.bind(("127.0.0.1", port))
+            except OSError:
+                continue
+            return port
+    return want
+
+
 def default_config() -> str:
     """~/rental-inbox/config.toml, overridable via RENTAL_INBOX_HOME (tests, portability)."""
     home = os.environ.get("RENTAL_INBOX_HOME") or str(Path.home() / "rental-inbox")
@@ -37,7 +53,7 @@ def ensure_config(config_path: str) -> Path:
     if not dst.exists():
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(EXAMPLE, dst)
-        print(f"created {dst}")
+        print(f"created {dst}", flush=True)
     sources_dir = dst.parent / "sources"
     sources_dir.mkdir(exist_ok=True)
     template_dst = sources_dir / "_template.py"
@@ -108,8 +124,16 @@ def cmd_serve(args) -> int:
         store = Store(db)
         demo_mod.seed(store)
         print(f"demo mode — throwaway data at {cfg_file.parent}")
-    print(f"rental-inbox → http://127.0.0.1:{args.port}   (files: {cfg_file.parent})")
-    uvicorn.run("rental_inbox.web:app", host="127.0.0.1", port=args.port, log_level="warning")
+    port = pick_port(args.port)
+    if port != args.port:
+        print(f"port {args.port} is in use (already running?) — using {port} instead")
+    url = f"http://127.0.0.1:{port}"
+    print(f"rental-inbox → {url}   (files: {cfg_file.parent})", flush=True)
+    print("press Ctrl+C to stop", flush=True)
+    if sys.stdout.isatty() and not getattr(args, "no_browser", False):
+        # tty only: never pops browsers from tests, CI, or the Mac app launcher
+        threading.Timer(1.2, webbrowser.open, [url]).start()
+    uvicorn.run("rental_inbox.web:app", host="127.0.0.1", port=port, log_level="warning")
     return 0
 
 
@@ -118,7 +142,7 @@ SUBCOMMANDS = ("init", "pull", "serve")
 # subcommand token is (see _normalize_argv) -- value-taking flags must skip
 # the token that follows them so a flag's value is never mistaken for the
 # (missing) subcommand name.
-_FLAGS_WITH_VALUE = {"--config", "--port"}
+_FLAGS_WITH_VALUE = {"--config", "--port", "--home"}
 
 
 def _normalize_argv(argv: list[str]) -> list[str]:
@@ -152,10 +176,14 @@ def main(argv=None) -> int:
     sub = p.add_subparsers(dest="cmd", required=True)
     for name in SUBCOMMANDS:
         sp = sub.add_parser(name)
+        sp.add_argument("--home", default=None, metavar="DIR",
+                        help="use DIR for all files instead of ~/rental-inbox "
+                             "(handy for a second account / test instance)")
         sp.add_argument("--config", default=None,
                         help="config.toml path (default: ~/rental-inbox/config.toml)")
         if name == "serve":
             sp.add_argument("--port", type=int, default=DEFAULT_PORT)
+            sp.add_argument("--no-browser", action="store_true", help="don't auto-open the dashboard")
             sp.add_argument("--demo", action="store_true",
                             help="seed a throwaway instance and serve it (no Gmail/config needed)")
     if argv is None:
@@ -165,6 +193,8 @@ def main(argv=None) -> int:
     if getattr(args, "demo", False) and args.config:
         print("warning: --config ignored in --demo mode (throwaway data dir)",
               file=sys.stderr)
+    if getattr(args, "home", None):
+        os.environ["RENTAL_INBOX_HOME"] = str(Path(args.home).expanduser().resolve())
     if not args.config:
         args.config = default_config()
     return {"init": cmd_init, "pull": cmd_pull, "serve": cmd_serve}[args.cmd](args)

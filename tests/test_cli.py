@@ -181,3 +181,28 @@ def test_bare_dash_h_shows_top_level_usage_not_serve(capsys):
     assert exc.value.code == 0
     out = capsys.readouterr().out
     assert "init" in out and "pull" in out and "serve" in out
+
+
+def test_pick_port_skips_busy(monkeypatch):
+    import socket
+    from rental_inbox.cli import pick_port
+    s = socket.socket()
+    s.bind(("127.0.0.1", 0))
+    busy = s.getsockname()[1]
+    try:
+        assert pick_port(busy) != busy      # busy -> next free
+        free = pick_port(busy)
+        assert free > busy
+    finally:
+        s.close()
+    assert pick_port(busy) == busy          # freed -> honored
+
+
+def test_home_flag_sets_data_dir(tmp_path, monkeypatch):
+    import rental_inbox.cli as cli
+    monkeypatch.delenv("RENTAL_INBOX_HOME", raising=False)
+    monkeypatch.setattr(cli.uvicorn_run_holder if hasattr(cli, "uvicorn_run_holder") else cli, "cmd_serve", lambda a: 0) if False else None
+    seen = {}
+    monkeypatch.setattr(cli, "cmd_pull", lambda a: seen.update(cfg=a.config) or 0)
+    cli.main(["pull", "--home", str(tmp_path / "elsewhere")])
+    assert str(tmp_path / "elsewhere") in seen["cfg"]
