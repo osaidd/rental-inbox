@@ -45,3 +45,39 @@ def test_load_gates_new_keys_and_default(tmp_path):
     assert g.bounds == (40.60, -74.05, 40.75, -73.80)
     p.write_text('[[search]]\nname="x"\nmax_price=1\n')  # nothing set
     assert load_gates(p).borough_digits == frozenset("12345")  # public default: all NYC
+
+
+JC = GeoGates(borough_digits=frozenset({"J"}), bounds=None)
+MN_JC = GeoGates(borough_digits=frozenset({"1", "J"}), bounds=None)
+
+
+def test_jersey_city_is_opt_in():
+    jc = L(neighborhood="Jersey City")
+    assert outside_text(jc, ALL)            # all-NYC config: JC out, as today
+    assert outside_text(jc, MN)
+    assert not outside_text(jc, JC)         # selected: in
+    assert not outside_text(jc, MN_JC)
+
+
+def test_jc_streets_survive_but_nj_neighbors_never_do():
+    assert not outside_text(L(address="340 Newark Ave", neighborhood="Jersey City"), JC)
+    assert not outside_text(L(address="12 Kearny Ave", neighborhood="Jersey City"), JC)
+    for hood in ("Hoboken", "Newark, NJ", "Bayonne", "Weehawken", "Union City",
+                 "West New York", "North Bergen", "Secaucus"):
+        assert outside_text(L(neighborhood=hood), JC), hood
+
+
+def test_new_jersey_ave_brooklyn_not_eaten():
+    # 'New Jersey Ave' exists in East New York, Brooklyn — the bare word 'jersey'
+    # must not gate it (guarded by the (?!\s+ave) lookahead).
+    assert not outside_text(L(address="500 New Jersey Ave", neighborhood="Brooklyn"), ALL)
+
+
+def test_harrison_st_tribeca_not_eaten():
+    assert not outside_text(L(address="40 Harrison St", neighborhood="Tribeca"), ALL)
+
+
+def test_load_gates_jersey_city(tmp_path):
+    p = tmp_path / "c.toml"
+    p.write_text('[hunt]\nboroughs = ["manhattan", "jersey_city"]\n')
+    assert load_gates(p).borough_digits == frozenset({"1", "J"})

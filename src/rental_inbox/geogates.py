@@ -7,16 +7,26 @@ from dataclasses import dataclass
 from pathlib import Path
 
 BOROUGH_DIGIT = {"manhattan": "1", "bronx": "2", "brooklyn": "3",
-                 "queens": "4", "staten_island": "5"}
-# neighborhood keywords used for the cheap text pre-screen, per borough
+                 "queens": "4", "staten_island": "5", "jersey_city": "J"}
+# neighborhood keywords used for the cheap text pre-screen, per area
 BOROUGH_WORDS = {
     "2": r"bronx|riverdale|fordham",
     "3": r"brooklyn|williamsburg|greenpoint|bushwick|flatbush|park slope|bed[- ]?stuy|crown heights",
     "4": r"queens|astoria|long island city|\blic\b|flushing|ridgewood|jackson heights",
     "5": r"staten island",
     "1": r"manhattan|harlem|midtown|village|soho|tribeca",
+    # "jersey" guarded so 'New Jersey Ave' (Brooklyn) / 'Jersey Ave' (JC) never
+    # trip the word screen; JC-unique landmarks carry the rest.
+    "J": r"\bjersey\b(?!\s+ave)|journal square|paulus hook|exchange place"
+         r"|mcginley square|bergen[- ]lafayette",
 }
-ALWAYS_OUT_RE = re.compile(r"\b(jersey|hoboken|yonkers|new rochelle|long island(?! city))\b", re.I)
+# Places that are never in scope regardless of selected areas. Street-suffix
+# guards: Newark Ave + Kearny Ave are Jersey City streets, Harrison St is
+# Tribeca — the town names must not eat the streets.
+ALWAYS_OUT_RE = re.compile(
+    r"\b(hoboken|yonkers|new rochelle|long island(?! city)"
+    r"|bayonne|weehawken|west new york|north bergen|union city|guttenberg|secaucus"
+    r"|newark(?!\s+av)|kearny(?!\s+av)|harrison(?!\s+(st|av)))\b", re.I)
 
 
 @dataclass(frozen=True)
