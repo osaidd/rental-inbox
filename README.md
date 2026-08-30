@@ -3,6 +3,7 @@
 Your StreetEasy & Zillow alert emails + Craigslist, turned into one ranked, mapped apartment dashboard for NYC + Jersey City.
 
 [![tests](https://github.com/osaidd/rental-inbox/actions/workflows/test.yml/badge.svg)](https://github.com/osaidd/rental-inbox/actions/workflows/test.yml)
+[![install · 3 OS](https://github.com/osaidd/rental-inbox/actions/workflows/install.yml/badge.svg)](https://github.com/osaidd/rental-inbox/actions/workflows/install.yml)
 [![PyPI](https://img.shields.io/pypi/v/rental-inbox.svg)](https://pypi.org/project/rental-inbox/)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 

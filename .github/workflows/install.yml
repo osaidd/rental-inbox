@@ -1,0 +1,74 @@
+name: install
+# Proves the README's literal install path against the PUBLISHED PyPI package
+# on all three OSes — the "works on their screen" guarantee.
+on:
+  schedule:
+    - cron: "0 14 * * 1"        # weekly: catches uv/PyPI/dependency drift
+  workflow_dispatch:
+    inputs:
+      expect_version:
+        description: "fail unless --version reports exactly this (blank = any)"
+        required: false
+        default: ""
+  workflow_run:
+    workflows: ["publish"]
+    types: [completed]
+
+jobs:
+  install:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Install uv (README command, POSIX)
+        if: runner.os != 'Windows'
+        run: curl -LsSf https://astral.sh/uv/install.sh | sh
+      - name: Install uv (README command, Windows)
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+      - name: Resolve expected version
+        id: ver
+        shell: bash
+        run: |
+          EXPECT="${{ github.event.inputs.expect_version }}"
+          if [ "${{ github.event_name }}" = "workflow_run" ]; then
+            # publish runs on tag pushes; head_branch carries the tag, e.g. v1.0.3
+            EXPECT="${{ github.event.workflow_run.head_branch }}"
+            EXPECT="${EXPECT#v}"
+          fi
+          echo "expect=$EXPECT" >> "$GITHUB_OUTPUT"
+      - name: Wait until the expected version is installable, then check --version
+        shell: bash
+        run: |
+          UVX="$HOME/.local/bin/uvx"
+          EXPECT="${{ steps.ver.outputs.expect }}"
+          for i in $(seq 1 20); do
+            GOT="$("$UVX" --no-cache rental-inbox --version 2>/dev/null || true)"
+            echo "attempt $i: $GOT"
+            if [ -n "$GOT" ] && { [ -z "$EXPECT" ] || echo "$GOT" | grep -qF "$EXPECT"; }; then
+              exit 0
+            fi
+            sleep 30
+          done
+          echo "never saw expected version '$EXPECT'"; exit 1
+      - name: Boot the demo dashboard and assert it serves listings
+        shell: bash
+        run: |
+          UVX="$HOME/.local/bin/uvx"
+          "$UVX" rental-inbox --demo --no-browser --port 8501 &
+          for i in $(seq 1 45); do
+            curl -fsS http://127.0.0.1:8501/ >/dev/null 2>&1 && break
+            sleep 2
+          done
+          curl -fsS http://127.0.0.1:8501/ >/dev/null
+          python3 - << 'EOF'
+          import json, urllib.request
+          data = json.load(urllib.request.urlopen("http://127.0.0.1:8501/api/listings"))
+          listings = data["listings"] if isinstance(data, dict) else data
+          assert len(listings) >= 1, "demo served zero listings"
+          print(f"OK: {len(listings)} demo listings")
+          EOF
