@@ -8,10 +8,14 @@ from . import http
 from .config import Config, Search
 from .models import Listing
 
-# borough -> craigslist "area" code used in the search URL path
+# borough -> craigslist "area" code used in the search URL path. jsy is the
+# NYC site's ALL-of-north-Jersey subarea — fetch() filters it to Jersey City.
 AREA_CODE = {"manhattan": "mnh", "bronx": "brx", "brooklyn": "brk",
-            "queens": "que", "staten_island": "stn"}
+             "queens": "que", "staten_island": "stn", "jersey_city": "jsy"}
 BASE = "https://newyork.craigslist.org/search"
+
+JC_KEEP_RE = re.compile(r"jersey\s*city|journal square|paulus hook|exchange place"
+                        r"|mcginley square|bergen[- ]lafayette", re.I)
 
 
 def _base_for(area: str) -> str:
@@ -53,6 +57,10 @@ def fetch(cfg: Config, get=http.get, sleep=http.polite_sleep,
     out = []
     for s in cfg.searches:
         for area in areas:
-            out += parse(get(search_url(s, area)), s.name)
+            rows = parse(get(search_url(s, area)), s.name)
+            if area == "jsy":   # subarea spans north Jersey; keep JC only
+                rows = [r for r in rows
+                        if JC_KEEP_RE.search(f"{r.address} {r.neighborhood}")]
+            out += rows
             sleep()
     return out

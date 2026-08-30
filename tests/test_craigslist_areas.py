@@ -123,3 +123,38 @@ def test_run_sources_multi_borough_gates_requests_each_in_borough_order(tmp_path
     finally:
         craigslist_mod.fetch = orig
     assert captured.get("areas") == ("mnh", "brk")
+
+
+TWO_NJ_RESULTS_HTML = """
+<li class="cl-static-search-result" data-pid="1" title="Sunny 1BR near Grove St">
+<a href="https://newyork.craigslist.org/jsy/apa/d/jersey-city-sunny/1.html">
+<span class="price">$2,500</span>
+<span class="location"> Jersey City </span>
+</a>
+</li>
+<li class="cl-static-search-result" data-pid="2" title="Big 2BR downtown">
+<a href="https://newyork.craigslist.org/jsy/apa/d/newark-big/2.html">
+<span class="price">$1,800</span>
+<span class="location"> Newark </span>
+</a>
+</li>
+"""
+
+
+def test_jsy_search_url():
+    s = Search(name="x", max_price=3000, beds_min=1, beds_max=2, baths_min=1)
+    assert "/search/jsy/apa" in craigslist.search_url(s, "jsy")
+
+
+def test_jsy_fetch_keeps_only_jersey_city(tmp_path):
+    cfg, _ = _cfg(tmp_path)
+    got = craigslist.fetch(cfg, get=lambda url: TWO_NJ_RESULTS_HTML,
+                           sleep=lambda: None, areas=("jsy",))
+    locs = {l.neighborhood for l in got}
+    assert "Jersey City" in locs and "Newark" not in locs
+
+
+def test_area_derivation_includes_jsy():
+    g = geogates.GeoGates(frozenset({"1", "J"}), None)
+    assert ingest._craigslist_areas(g) == ("mnh", "jsy")
+    assert ingest._craigslist_areas(geogates.GeoGates(frozenset({"J"}), None)) == ("jsy",)
