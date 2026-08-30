@@ -206,3 +206,14 @@ def test_home_flag_sets_data_dir(tmp_path, monkeypatch):
     monkeypatch.setattr(cli, "cmd_pull", lambda a: seen.update(cfg=a.config) or 0)
     cli.main(["pull", "--home", str(tmp_path / "elsewhere")])
     assert str(tmp_path / "elsewhere") in seen["cfg"]
+
+
+def test_version_flag_prints_package_version(capsys):
+    import rental_inbox
+    with pytest.raises(SystemExit) as e:
+        cli.main(["--version"])
+    assert e.value.code == 0
+    out = capsys.readouterr().out
+    assert out.startswith("rental-inbox ")
+    assert rental_inbox.__version__ in out
+    assert rental_inbox.__version__ != "0.1.0"   # the stale literal this task deletes

@@ -14,6 +14,7 @@ import sys
 import tempfile
 from pathlib import Path
 
+from . import __version__
 from . import config as config_mod
 from . import demo as demo_mod
 from . import geogates
@@ -161,7 +162,7 @@ def _normalize_argv(argv: list[str]) -> list[str]:
         tok = argv[i]
         if tok in SUBCOMMANDS:
             return [tok] + argv[:i] + argv[i + 1:]
-        if tok in ("-h", "--help"):
+        if tok in ("-h", "--help", "--version"):
             return argv
         if tok.startswith("-"):
             i += 2 if (tok in _FLAGS_WITH_VALUE and "=" not in tok) else 1
@@ -173,6 +174,7 @@ def _normalize_argv(argv: list[str]) -> list[str]:
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(prog="rental-inbox",
                                 description="StreetEasy alert emails → ranked apartment dashboard")
+    p.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     sub = p.add_subparsers(dest="cmd", required=True)
     for name in SUBCOMMANDS:
         sp = sub.add_parser(name)
