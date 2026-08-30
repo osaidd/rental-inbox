@@ -41,7 +41,7 @@ class Config:
 
 
 def load(path: str | Path) -> Config:
-    raw = tomllib.loads(Path(path).read_text())
+    raw = tomllib.loads(Path(path).read_text(encoding="utf-8"))
     searches = []
     for s in raw.get("search", []):
         if "name" not in s or "max_price" not in s:

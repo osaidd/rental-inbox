@@ -91,11 +91,11 @@ def write_config(path: str | Path, settings: dict) -> None:
     lines.append(f"new_per_check = {new_per_check}")
     lines.append("")
 
-    Path(path).write_text("\n".join(lines))
+    Path(path).write_text("\n".join(lines), encoding="utf-8")
 
 
 def read_settings(path: str | Path) -> dict:
-    raw = tomllib.loads(Path(path).read_text())
+    raw = tomllib.loads(Path(path).read_text(encoding="utf-8"))
     hunt = raw.get("hunt", {})
     imap = raw.get("imap", {})
     email = raw.get("email", {})

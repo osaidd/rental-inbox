@@ -83,13 +83,13 @@ def _rentcast_stamp_path() -> Path:
 def _rentcast_due() -> bool:
     p = _rentcast_stamp_path()
     today = datetime.now().strftime("%Y-%m-%d")
-    return not (p.exists() and p.read_text().strip() == today)
+    return not (p.exists() and p.read_text(encoding="utf-8").strip() == today)
 
 
 def _rentcast_stamp():
     p = _rentcast_stamp_path()
     p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(datetime.now().strftime("%Y-%m-%d"))
+    p.write_text(datetime.now().strftime("%Y-%m-%d"), encoding="utf-8")
 
 
 def _background_check():
@@ -152,7 +152,7 @@ def _configured(imap) -> bool:
 
 @app.get("/", response_class=HTMLResponse)
 def index():
-    return (STATIC / "index.html").read_text()
+    return (STATIC / "index.html").read_text(encoding="utf-8")
 
 
 # Anchor geocoded once per address per process (one network call, then cached).
@@ -292,10 +292,10 @@ def _settings_write(body: Settings) -> dict:
     ANCHOR_CACHE.clear()   # re-geocode on next listings load
     if password:
         envp = cfg_path.parent / ".env"
-        lines = [l for l in (envp.read_text().splitlines() if envp.exists() else [])
+        lines = [l for l in (envp.read_text(encoding="utf-8").splitlines() if envp.exists() else [])
                  if not l.startswith(f"{PASS_ENV}=")]
         lines.append(f"{PASS_ENV}={password}")
-        envp.write_text("\n".join(lines) + "\n")
+        envp.write_text("\n".join(lines) + "\n", encoding="utf-8")
         envp.chmod(0o600)
         os.environ[PASS_ENV] = password
 

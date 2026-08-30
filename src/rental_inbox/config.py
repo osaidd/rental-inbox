@@ -23,7 +23,7 @@ def load_env(config_dir: str | Path) -> None:
     envp = Path(config_dir) / ".env"
     if not envp.exists():
         return
-    for line in envp.read_text().splitlines():
+    for line in envp.read_text(encoding="utf-8").splitlines():
         line = line.strip()
         if not line or line.startswith("#") or "=" not in line:
             continue
@@ -33,14 +33,14 @@ def load_env(config_dir: str | Path) -> None:
 
 def load_anchor(path: str | Path) -> str:
     """The optional [hunt].anchor address ('' when unset)."""
-    raw = tomllib.loads(Path(path).read_text())
+    raw = tomllib.loads(Path(path).read_text(encoding="utf-8"))
     return str(raw.get("hunt", {}).get("anchor", "") or "").strip()
 
 
 def load_sources(path: str | Path) -> dict:
     """[sources] toggles for non-email connectors. Craigslist defaults ON
     (keyless, proven); RentCast turns on only when its key is present."""
-    raw = tomllib.loads(Path(path).read_text())
+    raw = tomllib.loads(Path(path).read_text(encoding="utf-8"))
     src = raw.get("sources", {})
     return {
         "craigslist": bool(src.get("craigslist", True)),
@@ -53,7 +53,7 @@ def load_sources(path: str | Path) -> dict:
 
 def load(path: str | Path) -> tuple[nh.Config, Imap]:
     cfg = nh.load(path)  # raises nh.ConfigError if no [[search]]
-    raw = tomllib.loads(Path(path).read_text())
+    raw = tomllib.loads(Path(path).read_text(encoding="utf-8"))
     im = raw.get("imap", {})
     hunt = raw.get("hunt", {})
     imap = Imap(

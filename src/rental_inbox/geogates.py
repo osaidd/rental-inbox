@@ -36,7 +36,7 @@ class GeoGates:
 
 
 def load_gates(path) -> GeoGates:
-    hunt = tomllib.loads(Path(path).read_text()).get("hunt", {})
+    hunt = tomllib.loads(Path(path).read_text(encoding="utf-8")).get("hunt", {})
     if "boroughs" in hunt:
         digits = frozenset(BOROUGH_DIGIT[b] for b in hunt["boroughs"] if b in BOROUGH_DIGIT)
     elif "max_lat" in hunt:            # legacy Osaid config: Manhattan-only

@@ -10,7 +10,7 @@ WALK_M_PER_MIN = 80  # brisk city walking pace
 
 @lru_cache(maxsize=1)
 def _stations() -> list[dict]:
-    data = json.loads((Path(__file__).parent / "stations.json").read_text())
+    data = json.loads((Path(__file__).parent / "stations.json").read_text(encoding="utf-8"))
     return data["stations"]
 
 
