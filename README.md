@@ -6,7 +6,6 @@ Your StreetEasy & Zillow alert emails + Craigslist, turned into one ranked, mapp
 [![PyPI](https://img.shields.io/pypi/v/rental-inbox.svg)](https://pypi.org/project/rental-inbox/)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-<!-- recorded before release -->
 ![demo](docs/demo.gif)
 
 ## Quickstart
