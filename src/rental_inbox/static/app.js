@@ -1,4 +1,4 @@
-/* NYC Apartment Hunt — table UI per the "Apartment Database" design handoff.
+/* rental-inbox — table UI per the "Apartment Database" design handoff.
    Sortable dense table + collapsible Leaflet strip with row↔pin hover sync,
    full Map view with labeled pins, inline-editable nickname + notes,
    ♥ save / ✕ archive with archived rows inline under "All incl. archived". */

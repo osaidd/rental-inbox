@@ -38,7 +38,7 @@ def in_window(available_date: str, move_in: str) -> bool:
 
 def priority(l: Listing, s: Search, cfg: Config) -> str:
     tier = area_tier(l.neighborhood, cfg)
-    fee_ok = l.no_fee or l.price <= s.max_price - HEADROOM
+    fee_ok = (l.no_fee and cfg.no_fee_preferred) or l.price <= s.max_price - HEADROOM
     window = in_window(l.available_date, cfg.move_in)
     if tier == 1 and fee_ok and window:
         return "high"

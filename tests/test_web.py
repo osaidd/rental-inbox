@@ -39,7 +39,7 @@ def client(tmp_path, monkeypatch):
 
 def test_index_serves_dashboard(client):
     r = client.get("/")
-    assert r.status_code == 200 and "NYC Apartment Hunt" in r.text
+    assert r.status_code == 200 and "rental-inbox" in r.text
 
 
 def test_listings_endpoint(client):

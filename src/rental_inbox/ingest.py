@@ -5,6 +5,8 @@ Filtering IS the value: each listing is filed under the first [[search]] whose
 caps it satisfies (narrowing the platform's own results further); a listing
 matching no search is dropped. Dedupe by address merges the same apartment
 arriving via different connectors."""
+import re
+
 from .hunt.config import Config, Search
 from .hunt.score import matches, priority
 
@@ -38,6 +40,15 @@ PRI_ORD = {"high": 0, "medium": 1, "low": 2}
 # no borough restriction, no bounds. Real filtering comes from config via
 # geogates.load_gates(), threaded down from web.py/cli.py.
 DEFAULT_GATES = geogates.GeoGates(frozenset("12345"), None)
+
+_JC_SIDE_RE = re.compile(geogates.BOROUGH_WORDS["J"], re.I)
+
+
+def _cap_bucket(listing) -> tuple:
+    """new_per_check is per [[search]] per Hudson side, so a flood of Manhattan
+    HIGHs can't starve Jersey City rows out of a mixed config (and vice versa)."""
+    hay = f"{listing.address} {listing.neighborhood or ''}"
+    return (listing.search_type, bool(_JC_SIDE_RE.search(hay)))
 
 
 def _craigslist_areas(gates: geogates.GeoGates | None) -> tuple:
@@ -99,7 +110,7 @@ def ingest_listings(cfg: Config, store: Store, listings, new_limit: int = 0,
         scored.sort(key=lambda t: (PRI_ORD[t[1]], t[0].price or 0))
     new_counts: dict = {}
     for listing, pri in scored:
-        bucket = listing.search_type
+        bucket = _cap_bucket(listing)
         if (new_limit > 0 and new_counts.get(bucket, 0) >= new_limit
                 and not store.has(listing)):
             stats["skipped"] += 1          # capped for this check; next check may take it
