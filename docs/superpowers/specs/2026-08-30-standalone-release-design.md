@@ -23,9 +23,10 @@ NYC hunt; the risk being closed is **"unverified on their screen."**
 
 ## Scope
 
-**In:** install CI on 3 OSes; fresh-eyes audit + fixes; v1.0.3 patch release;
-customization doc; city-agnostic port *design doc* (follow-up, not built);
-peer-beta script; publishing plan (delivered outside the repo).
+**In:** install CI on 3 OSes; fresh-eyes audit + fixes; coverage — Bronx and
+Queens verified, **Jersey City support built**; v1.0.x releases; customization
+doc; city-agnostic port *design doc* (follow-up, not built); peer-beta script;
+publishing plan (delivered outside the repo).
 
 **Out:** renaming (name stays `rental-inbox`); Docker/hosted demo/installer
 re-architecture; building the city port; posting anything anywhere on the
@@ -80,7 +81,41 @@ CI → install CI re-verifies the real artifact on 3 OSes). Anything structural
 is listed and decided with Osaid before any build — one build at a time.
 Gate for "fixed": test or CI evidence, not assertion.
 
-## Workstream 4 — customization
+## Workstream 4 — coverage: all five boroughs + Jersey City
+
+**Bronx and Queens are already supported** end to end (BOROUGH_DIGIT and
+neighborhood regexes in `geogates.py`, Craigslist `brx`/`que` area codes,
+wizard checkboxes). Deliverable: verify with the audit — a Bronx and a Queens
+listing each flow through gate → geocode → PLUTO → nearest subway — and add
+gate tests if missing.
+
+**Jersey City is currently hard-excluded** — `ALWAYS_OUT_RE` in `geogates.py`
+gates out anything matching "jersey" unconditionally. Support means, when JC
+is selected in the wizard (a sixth area checkbox, listed after the boroughs):
+
+- Gate: "jersey city" moves from always-out to allowed-when-selected;
+  Hoboken/Yonkers/etc. stay out. JC neighborhood terms (journal square, grove
+  street, exchange place, paulus hook, newport, the heights,
+  bergen-lafayette, mcginley square) recognized for filing/filtering.
+- Craigslist: search the NYC site's New Jersey subarea (`jsy`), then filter
+  results to JC by neighborhood/address terms — the subarea covers all of
+  north Jersey, so the filter is what keeps it Jersey City.
+- Geocoding: NYC GeoSearch cannot resolve JC addresses. Fallback to the
+  keyless US Census geocoder for non-NYC addresses (same
+  cache-once-per-address rule); a listing that still fails geocoding is kept,
+  unmapped, never silently dropped.
+- Building facts: PLUTO has no NJ data — elevator/walk-up/condo, floors and
+  year built stay honestly blank for JC rows.
+- Transit: add the PATH stations (a dozen static entries — Journal Square,
+  Grove St, Exchange Pl, Newport on the JC side) to the vendored station
+  list so nearest-station works in JC.
+- Sources, stated honestly in docs: **StreetEasy does not list NJ** — JC rows
+  come from Zillow alerts and Craigslist only.
+
+This is deliberately *not* the city-agnostic port: NYC architecture stays;
+JC is the first commuter-belt area, and what it teaches feeds the port spec.
+
+## Workstream 5 — customization
 
 - **Now (NYC-first):** one "Make it yours" doc (`docs/customize.md`, linked
   from README) covering: `[[search]]` rows, borough selection, map rectangle,
@@ -92,7 +127,7 @@ Gate for "fixed": test or CI evidence, not assertion.
   replacing boroughs — and what is already city-agnostic (email parsers,
   dedupe, scoring core). Written so a peer could pick it up as a PR series.
 
-## Workstream 5 — publishing plan (outside the repo)
+## Workstream 6 — publishing plan (outside the repo)
 
 Delivered as a **local doc, never committed** (marketing strategy doesn't
 belong in a public OSS repo): 2–3 LinkedIn post drafts on the authentic
@@ -101,7 +136,7 @@ angle (built a real tool for my own NYC move; shipped properly — PyPI, CI,
 anti-scraping), asset choice (GIF/screenshots), link-in-first-comment
 strategy, and a comments crib sheet. Osaid posts; nothing is posted for him.
 
-## Workstream 6 — peer beta (gate B)
+## Workstream 7 — peer beta (gate B)
 
 After everything above is green: a 10-minute screen-share script for 1–2
 friends (what they run, what to silently watch for, three questions to ask
@@ -114,7 +149,10 @@ before the public post.
 2. Install CI green on ubuntu + macos + windows against the published package.
 3. Wizard walkthrough evidenced with screenshots during the audit.
 4. Every README claim verified or corrected.
-5. Peer beta run before the LinkedIn post goes out.
+5. Coverage gates: Bronx + Queens listings verified end to end; a JC listing
+   passes gate → census-fallback geocode → PATH nearest station with building
+   facts blank; unit tests cover the gate change, `jsy` URL, and JC filter.
+6. Peer beta run before the LinkedIn post goes out.
 
 ## Decisions log
 
@@ -122,5 +160,9 @@ before the public post.
 - Approach A (simulated peer + install CI) then B (real peer beta). C
   (onboarding re-architecture) rejected.
 - Customization: NYC-first docs now; city port designed as follow-up only.
+- Jersey City is in scope as the first commuter-belt area (2026-08-30
+  addition at approval): Zillow + Craigslist only (StreetEasy has no NJ),
+  building facts blank, PATH stations added. Hoboken and the rest of NJ stay
+  out for now.
 - Publishing assets live outside the public repo.
 - rental-inbox is a standalone project; no osaid-os framing anywhere.
