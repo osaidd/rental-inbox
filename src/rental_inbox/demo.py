@@ -6,8 +6,9 @@ variation) so `seed()` is idempotent: re-running it adds zero rows because
 from .models import Listing
 from .store import Store
 
-# 12 real Manhattan/Brooklyn neighborhood anchors: (name, lat, lng, street-fn).
-# street-fn(i) builds a plausible-looking address for listing index i.
+# 13 real Manhattan/Brooklyn/Jersey City neighborhood anchors: (name, lat,
+# lng, street-fn). street-fn(i) builds a plausible-looking address for
+# listing index i.
 ANCHORS = [
     ("Hell's Kitchen",     40.763, -73.992, lambda i: f"{200 + i * 7} W {38 + i} St"),
     ("Chelsea",            40.746, -74.001, lambda i: f"{200 + i * 7} W {20 + i} St"),
@@ -21,6 +22,7 @@ ANCHORS = [
     ("Williamsburg",       40.714, -73.961, lambda i: f"{100 + i * 4} Bedford Ave"),
     ("Park Slope",         40.672, -73.977, lambda i: f"{100 + i * 4} 7th Ave"),
     ("Brooklyn Heights",   40.696, -73.993, lambda i: f"{100 + i * 4} Montague St"),
+    ("Jersey City",        40.721, -74.043, lambda i: f"{100 + i * 4} Grove St"),
 ]
 
 SOURCES = ["streeteasy", "zillow", "craigslist"]

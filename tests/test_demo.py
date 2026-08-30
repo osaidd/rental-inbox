@@ -4,7 +4,7 @@ import shutil
 import pytest
 from fastapi.testclient import TestClient
 
-from rental_inbox import web
+from rental_inbox import demo, web
 from rental_inbox.demo import seed
 from rental_inbox.store import Store
 
@@ -28,6 +28,11 @@ def client(tmp_path, monkeypatch):
     monkeypatch.setattr(web, "detail_fetch", lambda url: None)
     monkeypatch.setattr(web, "imap_login_ok", lambda user, pw: True)
     return TestClient(web.app)
+
+
+def test_demo_includes_jersey_city():
+    hoods = {row["neighborhood"] for row in demo.LISTINGS}
+    assert "Jersey City" in hoods
 
 
 def test_seed_realistic_and_idempotent(tmp_path):
