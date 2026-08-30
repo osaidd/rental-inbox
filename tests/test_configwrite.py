@@ -167,3 +167,15 @@ def test_read_settings_defaults_on_bare_public_config(tmp_path):
                                           "queens", "staten_island"}
     assert settings["bounds"] is None
     assert "max_lat" not in settings
+
+
+def test_jersey_city_roundtrip(tmp_path):
+    """boroughs round-trips jersey_city verbatim (write_config/read_settings
+    do no validation against a borough whitelist), and geogates maps it to
+    the "J" BBL-substitute digit alongside Manhattan's "1"."""
+    from rental_inbox import geogates
+    p = tmp_path / "config.toml"
+    write_config(p, {"gmail": "x@gmail.com", "searches": [],
+                      "boroughs": ["manhattan", "jersey_city"]})
+    assert read_settings(p)["boroughs"] == ["manhattan", "jersey_city"]
+    assert geogates.load_gates(p).borough_digits == frozenset({"1", "J"})

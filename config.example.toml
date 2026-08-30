@@ -11,8 +11,8 @@ since_days = 30          # how far back to scan for alert emails
 [hunt]
 move_in = "2026-09-01"   # listings available within ±3 weeks score best (alerts rarely include a date)
 no_fee_preferred = true
-# Geography: which parts of NYC to keep. Everything else is auto-archived.
-# boroughs = ["manhattan"]            # any of: manhattan bronx brooklyn queens staten_island
+# Geography: which areas to keep. Everything else is auto-archived.
+# boroughs = ["manhattan"]            # any of: manhattan bronx brooklyn queens staten_island jersey_city
 # bounds = [40.70, -74.02, 40.80, -73.93]   # optional [south, west, north, east] box
 anchor = ""              # optional: an address that matters to you (work, partner…) —
                          # every listing then shows its distance from here

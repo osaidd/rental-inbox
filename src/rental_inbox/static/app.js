@@ -460,7 +460,8 @@ async function emailSaved(){
    step chooser instead of step 1 and saves from wherever you are. */
 const WIZ_NAMES = ["Gmail","Area","Searches","Go"];
 const WIZ_BOROS = [["manhattan","Manhattan"],["brooklyn","Brooklyn"],["queens","Queens"],
-                   ["bronx","Bronx"],["staten_island","Staten Island"]];
+                   ["bronx","Bronx"],["staten_island","Staten Island"],
+                   ["jersey_city","Jersey City"]];
 const PLACEHOLDER_GMAIL = "you@gmail.com";
 const SETUP_FLAG = "rental-inbox.setup-done";
 const BOXSTYLE = { color:"#2f5e8c", weight:1.5, fillOpacity:.08 };
@@ -647,13 +648,13 @@ function wizArea(){
       <span class="wiz-box" id="wizBoxInfo">${wizBoxText()}</span>
     </div>`;
   return wizShell("Where are you looking?",
-    "Listings outside your area are archived automatically. The optional box narrows it further — only listings inside both the boroughs and the box are kept.",
+    "Listings outside your area are archived automatically. The optional box narrows it further — only listings inside both the selected areas and the box are kept.",
     body, wizFoot(3));
 }
 function wizBoxText(){
   const b = WIZ.data.bounds;
   return b ? `box ${b[0].toFixed(3)}, ${b[1].toFixed(3)} → ${b[2].toFixed(3)}, ${b[3].toFixed(3)}`
-           : `no box — boroughs only`;
+           : `no box — areas only`;
 }
 function wizMapDestroy(){
   if (WIZMAP){ WIZMAP.remove(); }
@@ -757,7 +758,7 @@ function wizDelRow(i){
 function wizAreaText(){
   const d = WIZ.data;
   const names = d.boroughs.map(b => (WIZ_BOROS.find(x=>x[0]===b)||[b,b])[1]);
-  const area = names.length===5 ? "All of NYC" : names.length ? names.join(" + ") : "no borough selected";
+  const area = names.length===5 ? "All of NYC" : names.length ? names.join(" + ") : "no area selected";
   return area + (d.bounds ? " + box" : "");
 }
 function wizGo(){
