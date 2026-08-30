@@ -267,7 +267,7 @@ def _settings_write(body: Settings) -> dict:
         # knob no longer applies (see configwrite module docstring).
         merged.pop("max_lat", None)
     if "boroughs" in posted and not posted["boroughs"]:
-        raise _SettingsError("pick at least one borough")
+        raise _SettingsError("pick at least one area")
 
     if gmail and not GMAIL_RE.fullmatch(gmail):
         raise _SettingsError("that doesn't look like a Gmail address")

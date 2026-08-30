@@ -180,7 +180,7 @@ def test_settings_rejects_empty_boroughs(client):
             "searches": [{"name": "s", "max_price": 2500, "beds_min": 0,
                           "beds_max": 2, "baths_min": 1}]}
     r = client.post("/api/settings", json=body)
-    assert r.status_code == 400 and "borough" in r.json()["error"].lower()
+    assert r.status_code == 400 and "area" in r.json()["error"].lower()
 
 
 def test_settings_shim_still_writes_config_and_env(client):
