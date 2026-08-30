@@ -621,13 +621,13 @@ function wizGmail(){
         <li>Open <a href="https://myaccount.google.com/apppasswords" target="_blank" rel="noreferrer">myaccount.google.com/apppasswords</a> and create one named “Mail”.</li>
         <li>Copy the 16 characters into the field above — spaces don't matter.</li>
       </ol>
-      <p>You also need a StreetEasy saved search with email alerts turned on; this app
-      reads those alert emails and ranks what they contain.</p>
+      <p>You also need a StreetEasy or Zillow saved search with email alerts turned
+      on; this app reads those alert emails and ranks what they contain.</p>
     </details>`;
   const skip = WIZ.mode==="first"
     ? `<span class="wiz-link" onclick="wizSkipGmail()">Skip — I'll use scrapers only</span>` : ``;
   return wizShell("Connect your Gmail",
-    "StreetEasy emails you every new match for a saved search. This app reads those alert emails from your own inbox. Everything stays on this computer.",
+    "StreetEasy and Zillow email you every new match for a saved search. This app reads those alert emails from your own inbox. Everything stays on this computer.",
     body, wizFoot(2, "Next", skip));
 }
 function wizSkipGmail(){
@@ -765,7 +765,7 @@ function wizGo(){
   const d = WIZ.data;
   const n = d.searches.length;
   const summary = `${n} search${n===1?"":"es"} · ${wizAreaText()} · ` +
-    (d.gmail ? `Gmail connected` : `scrapers only`);
+    (d.gmail ? `Gmail — verified on Start` : `scrapers only`);
   const list = d.searches.map(s => {
     const beds = s.beds_min===s.beds_max
       ? (s.beds_min===0 ? "Studio" : `${s.beds_min} bd`)

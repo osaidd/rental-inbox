@@ -284,7 +284,9 @@ def _settings_write(body: Settings) -> dict:
         raise _SettingsError(
             "Gmail app password didn't work — check the address, that IMAP is "
             "enabled in Gmail settings, and that you used an app password "
-            "(not your normal one).")
+            "(not your normal one). App passwords need 2-Step Verification, "
+            "and some work/school accounts don't offer them — you can also "
+            "Skip and run on scrapers only.")
 
     configwrite.write_config(cfg_path, merged)
     ANCHOR_CACHE.clear()   # re-geocode on next listings load

@@ -3,7 +3,7 @@
 Anchored on the digest's card structure (verified against a real email):
 each listing is a `mw504 w100p dmBorderGray500` table containing an h5 price
 ("$5,000/mo"), a specs line (<b>2</b> bd | <b>2</b> ba | <b>1,031</b> sqft),
-the address line ("1399 Park Ave APT 7B, New York, NY"), "Listing by: X",
+the address line ("1399 Park Ave APT 7B, New York, NY" — Jersey City, NJ works too), "Listing by: X",
 an optional open-house row, a photos.zillowstatic.com image, and hrefs whose
 zpid gives us a stable canonical URL (homedetails/{zpid}_zpid)."""
 import html as htmlmod

@@ -38,7 +38,7 @@ baths_min = 1
 [areas]
 # tier1 neighborhoods score HIGH, tier2 MEDIUM, everything else LOW.
 tier1 = ["Chelsea", "Hell's Kitchen", "West Village", "Greenwich Village", "Gramercy", "Gramercy Park", "Flatiron", "NoMad", "Murray Hill", "Kips Bay", "Lenox Hill"]
-tier2 = ["East Village", "Lower East Side", "Upper West Side", "Upper East Side", "Manhattan Valley", "Financial District", "Tribeca", "SoHo"]
+tier2 = ["East Village", "Lower East Side", "Upper West Side", "Upper East Side", "Manhattan Valley", "Financial District", "Tribeca", "SoHo", "Jersey City", "Journal Square", "Paulus Hook", "Newport", "Exchange Place", "McGinley Square", "Bergen-Lafayette", "Hamilton Park"]
 
 [email]
 # Where the dashboard's "email saved" button sends your starred listings.
@@ -47,9 +47,9 @@ to = "you@gmail.com"
 
 [sources]
 # Non-email connectors, run on the same check cadence.
-craigslist = true    # keyless scrape of Craigslist Manhattan (polite, sequential)
+craigslist = true    # keyless scrape of Craigslist for your selected areas (polite, sequential)
 rentcast = true      # only activates when RENTAL_INBOX_RENTCAST_KEY is in .env
                      # (free key: rentcast.io — 50 calls/mo; we pull once per day)
 new_per_check = 10   # scraped sources add at most this many NEW listings per
-                     # check, best-scored first (0 = unlimited). Keeps the table
-                     # digestible; known listings still get price/freshness updates.
+                     # [[search]] per check, best-scored first (0 = unlimited). Keeps
+                     # the table digestible; known listings still get price updates.
