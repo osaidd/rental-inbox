@@ -217,3 +217,12 @@ def test_version_flag_prints_package_version(capsys):
     assert out.startswith("rental-inbox ")
     assert rental_inbox.__version__ in out
     assert rental_inbox.__version__ != "0.1.0"   # the stale literal this task deletes
+
+
+def test_help_names_all_sources(capsys):
+    with pytest.raises(SystemExit) as e:
+        cli.main(["--help"])
+    assert e.value.code == 0
+    out = capsys.readouterr().out
+    for word in ("StreetEasy", "Zillow", "Craigslist"):
+        assert word in out

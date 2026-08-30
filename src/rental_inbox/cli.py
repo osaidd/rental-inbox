@@ -173,7 +173,8 @@ def _normalize_argv(argv: list[str]) -> list[str]:
 
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(prog="rental-inbox",
-                                description="StreetEasy alert emails → ranked apartment dashboard")
+                                description="Your StreetEasy & Zillow alert emails + Craigslist, "
+                                            "turned into one ranked, mapped NYC apartment dashboard")
     p.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     sub = p.add_subparsers(dest="cmd", required=True)
     for name in SUBCOMMANDS:
