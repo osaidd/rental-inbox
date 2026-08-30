@@ -491,3 +491,83 @@ def test_jc_fallback_appends_city_suffix(monkeypatch):
     monkeypatch.setattr(web, "census_geocode", fake)
     web._jc_fallback({"address": "340 Newark Ave", "neighborhood": "Jersey City"})
     assert seen["addr"].endswith(", Jersey City, NJ")
+
+
+# The three tests above only unit-test _jc_fallback() in isolation -- none of
+# them go through enrich() itself, so none pin the "J" gate at enrich()'s own
+# fallback call site. These three call web.enrich(store, gates=...) directly
+# (real Store, real function) so a regression in that gate -- or its removal --
+# fails a test instead of shipping silently.
+
+def test_enrich_gates_with_j_triggers_jc_fallback(client, monkeypatch):
+    """With "J" selected and a JC-shaped row, a GeoSearch miss must fall
+    through to the census fallback: coords land, bbl stays "", and the
+    building lookup is marked tried (no tax lot to look up)."""
+    import rental_inbox.web as web
+    from rental_inbox.geogates import GeoGates
+    from rental_inbox.models import Listing
+    _, _, store = web._ctx()
+    store.add(Listing(url="", source="craigslist", search_type="", price=2500,
+                      address="340 Newark Ave", neighborhood="Jersey City",
+                      beds=1, baths=1), "high")
+    rid = [r for r in store.needs_geocode() if r["address"] == "340 Newark Ave"][0]["id"]
+    monkeypatch.setattr(web, "geocode_full", lambda a, **k: None)   # GeoSearch misses
+    calls = []
+    def fake_census(a):
+        calls.append(a)
+        return {"lat": 40.7229, "lng": -74.0466, "bbl": "", "label": ""}
+    monkeypatch.setattr(web, "census_geocode", fake_census)
+
+    web.enrich(store, gates=GeoGates(frozenset({"1", "J"}), None))
+
+    row = [r for r in store.active() if r["id"] == rid][0]
+    assert calls == ["340 Newark Ave, Jersey City, NJ"]   # census WAS contacted
+    assert row["lat"] == 40.7229 and row["lng"] == -74.0466
+    assert row["bbl"] == "" and row["building_tried"] == 1
+
+
+def test_enrich_gates_none_never_triggers_jc_fallback(client, monkeypatch):
+    """gates=None (enrich()'s default, e.g. an unthreaded caller) must leave
+    the fallback fully inert even for a textbook JC row with a GeoSearch
+    miss -- census is never contacted, and the row is marked failed exactly
+    as it always was before this feature existed (never dropped)."""
+    import rental_inbox.web as web
+    from rental_inbox.models import Listing
+    _, _, store = web._ctx()
+    store.add(Listing(url="", source="craigslist", search_type="", price=2500,
+                      address="10 Grove St", neighborhood="Jersey City",
+                      beds=1, baths=1), "high")
+    rid = [r for r in store.needs_geocode() if r["address"] == "10 Grove St"][0]["id"]
+    monkeypatch.setattr(web, "geocode_full", lambda a, **k: None)
+    calls = []
+    monkeypatch.setattr(web, "census_geocode", lambda a: calls.append(a))
+
+    web.enrich(store)   # gates defaults to None
+
+    row = [r for r in store.active() if r["id"] == rid][0]
+    assert calls == []                                   # census never contacted
+    assert row["lat"] is None and row["geocode_tried"] == 1
+    assert row["id"] == rid                               # marked failed, never dropped
+
+
+def test_enrich_gates_without_j_never_triggers_jc_fallback(client, monkeypatch):
+    """A gates object that simply doesn't include "J" (NYC boroughs only --
+    the default before a user opts into Jersey City) must also leave the
+    fallback inert for a JC row."""
+    import rental_inbox.web as web
+    from rental_inbox.geogates import GeoGates
+    from rental_inbox.models import Listing
+    _, _, store = web._ctx()
+    store.add(Listing(url="", source="craigslist", search_type="", price=2500,
+                      address="50 Erie St", neighborhood="Jersey City",
+                      beds=1, baths=1), "high")
+    rid = [r for r in store.needs_geocode() if r["address"] == "50 Erie St"][0]["id"]
+    monkeypatch.setattr(web, "geocode_full", lambda a, **k: None)
+    calls = []
+    monkeypatch.setattr(web, "census_geocode", lambda a: calls.append(a))
+
+    web.enrich(store, gates=GeoGates(frozenset({"1", "2", "3", "4", "5"}), None))
+
+    row = [r for r in store.active() if r["id"] == rid][0]
+    assert calls == []
+    assert row["lat"] is None and row["geocode_tried"] == 1
