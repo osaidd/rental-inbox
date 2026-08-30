@@ -1,6 +1,6 @@
 import json
 
-from rental_inbox.geocode import geocode, geocode_full, search_url
+from rental_inbox.geocode import census_geocode, geocode, geocode_full, search_url
 
 GEOJSON = json.dumps({"features": [{"geometry": {"type": "Point",
           "coordinates": [-73.961, 40.764]}}]})
@@ -37,3 +37,22 @@ def test_geocode_full_returns_bbl():
     plain = json.dumps({"features": [{"geometry": {"coordinates": [-73.9, 40.7]},
         "properties": {}}]})
     assert geocode_full("x", get=lambda u: plain)["bbl"] == ""
+
+
+CENSUS_HIT = ('{"result": {"addressMatches": [{"matchedAddress": '
+              '"340 NEWARK AVE, JERSEY CITY, NJ, 07302", '
+              '"coordinates": {"x": -74.0466, "y": 40.7229}}]}}')
+CENSUS_MISS = '{"result": {"addressMatches": []}}'
+
+
+def test_census_geocode_parses_match():
+    full = census_geocode("340 Newark Ave, Jersey City, NJ",
+                          get=lambda url: CENSUS_HIT)
+    assert full == {"lat": 40.7229, "lng": -74.0466, "bbl": "",
+                    "label": "340 NEWARK AVE, JERSEY CITY, NJ, 07302"}
+
+
+def test_census_geocode_no_match_and_bad_json():
+    assert census_geocode("nowhere", get=lambda url: CENSUS_MISS) is None
+    assert census_geocode("x", get=lambda url: "not json") is None
+    assert census_geocode("", get=lambda url: CENSUS_HIT) is None

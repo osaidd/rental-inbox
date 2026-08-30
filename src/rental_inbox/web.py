@@ -22,7 +22,7 @@ from . import email_out
 from . import geogates
 from . import ingest as ingest_mod
 from . import metro
-from .geocode import geocode, geocode_full
+from .geocode import geocode, geocode_full, census_geocode
 from .mail import PASS_ENV, MailError
 from .sources import rentcast
 from .store import Store
@@ -71,7 +71,7 @@ def full_check(cfg, imap, store):
         except Exception as e:  # noqa: BLE001 — budgeted extra, never fatal
             print(f"rentcast failed: {e}", file=__import__("sys").stderr)
     enrich_details(cfg, store)
-    enrich(store)
+    enrich(store, gates=gates)
     enforce_geo(store, gates)
     return stats, mail_error
 
@@ -430,7 +430,7 @@ def add_listings(body: list[dict]):
         except (ValueError, TypeError):
             invalid += 1
     stats = ingest_mod.ingest_listings(cfg, store, listings)
-    enrich(store)
+    enrich(store, gates=_gates())
     return {"stats": stats, "invalid": invalid,
             "summary": ingest_mod.summary_line(stats)}
 
@@ -497,12 +497,36 @@ def _gates() -> geogates.GeoGates:
     return geogates.load_gates(_cfg_path())
 
 
-def enrich(store: Store, limit: int = MAP_BATCH) -> int:
+# Jersey City sanity box (south, west, north, east): a census fallback hit
+# outside it means the geocoder matched some other Newark Ave in America.
+JC_BOX = (40.661, -74.117, 40.772, -74.020)
+JC_TEXT_RE = re.compile(geogates.BOROUGH_WORDS["J"], re.I)
+
+
+def _jc_fallback(row) -> dict | None:
+    hay = f"{row['address']} {row.get('neighborhood') or ''}"
+    if not JC_TEXT_RE.search(hay):
+        return None
+    addr = row["address"]
+    if "jersey city" not in addr.lower():
+        addr = f"{addr}, Jersey City, NJ"
+    full = census_geocode(addr)
+    if not full:
+        return None
+    s, w, n, e = JC_BOX
+    if not (s <= full["lat"] <= n and w <= full["lng"] <= e):
+        return None
+    return full
+
+
+def enrich(store: Store, limit: int = MAP_BATCH, gates=None) -> int:
     """Fill in coords+BBL (GeoSearch), nearest station (local math) and building
     facts (PLUTO) for rows that lack them. Cached in the DB — each listing costs
     at most two external calls, once, ever. Returns rows still awaiting geocode."""
     for row in store.needs_geocode()[:limit]:
         full = geocode_full(row["address"])
+        if not full and gates is not None and "J" in gates.borough_digits:
+            full = _jc_fallback(row)
         if full:
             store.set_coords(row["id"], full["lat"], full["lng"], full["bbl"])
             if not full["bbl"]:
@@ -531,7 +555,7 @@ def map_data():
     """Active listings with coordinates. Enriches up to MAP_BATCH un-located ones
     per call (cached in the DB), returning `pending` so the client can poll."""
     _, _, store = _ctx()
-    pending = enrich(store)
+    pending = enrich(store, gates=_gates())
     enforce_geo(store, _gates())
     listings = store.active()
     unmapped = sum(1 for l in listings if l["lat"] is None and l["geocode_tried"])

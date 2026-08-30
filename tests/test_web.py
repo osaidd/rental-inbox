@@ -463,3 +463,31 @@ def test_pull_reports_emails_read_and_account(client, monkeypatch):
     d = client.post("/api/pull").json()
     assert d["stats"]["emails"] == 7
     assert d["user"]        # the account whose inbox was searched
+
+
+def test_jc_fallback_accepts_only_in_box(monkeypatch):
+    row = {"address": "340 Newark Ave", "neighborhood": "Jersey City"}
+    monkeypatch.setattr(web, "census_geocode",
+                        lambda a: {"lat": 40.7229, "lng": -74.0466, "bbl": "", "label": ""})
+    assert web._jc_fallback(row)["lat"] == 40.7229
+    # a census hit OUTSIDE the JC sanity box is rejected (wrong Newark Ave)
+    monkeypatch.setattr(web, "census_geocode",
+                        lambda a: {"lat": 39.95, "lng": -75.16, "bbl": "", "label": ""})
+    assert web._jc_fallback(row) is None
+
+
+def test_jc_fallback_ignores_non_jc_rows(monkeypatch):
+    called = []
+    monkeypatch.setattr(web, "census_geocode", lambda a: called.append(a))
+    assert web._jc_fallback({"address": "200 W 38 St", "neighborhood": "Hell's Kitchen"}) is None
+    assert called == []           # census never contacted for NYC-looking rows
+
+
+def test_jc_fallback_appends_city_suffix(monkeypatch):
+    seen = {}
+    def fake(addr):
+        seen["addr"] = addr
+        return {"lat": 40.7229, "lng": -74.0466, "bbl": "", "label": ""}
+    monkeypatch.setattr(web, "census_geocode", fake)
+    web._jc_fallback({"address": "340 Newark Ave", "neighborhood": "Jersey City"})
+    assert seen["addr"].endswith(", Jersey City, NJ")

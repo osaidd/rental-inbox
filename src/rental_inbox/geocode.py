@@ -49,3 +49,26 @@ def geocode(address: str, get=_http_get):
     """Return (lat, lng) for an address, or None if it can't be located."""
     full = geocode_full(address, get=get)
     return (full["lat"], full["lng"]) if full else None
+
+
+CENSUS = "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress"
+
+
+def census_geocode(address: str, get=_http_get):
+    """Keyless US Census geocoder — the non-NYC fallback (GeoSearch only knows
+    the five boroughs). Returns {"lat","lng","bbl":"","label"} or None. bbl is
+    always "" — there is no NYC tax lot outside NYC, so PLUTO is skipped."""
+    if not address:
+        return None
+    q = urllib.parse.urlencode({"address": _clean(address),
+                                "benchmark": "Public_AR_Current", "format": "json"})
+    try:
+        data = json.loads(get(f"{CENSUS}?{q}"))
+        matches = (data.get("result") or {}).get("addressMatches") or []
+        if not matches:
+            return None
+        c = matches[0]["coordinates"]
+        return {"lat": float(c["y"]), "lng": float(c["x"]), "bbl": "",
+                "label": str(matches[0].get("matchedAddress") or "")}
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
