@@ -129,7 +129,7 @@ def cmd_serve(args) -> int:
     if port != args.port:
         print(f"port {args.port} is in use (already running?) — using {port} instead")
     url = f"http://127.0.0.1:{port}"
-    print(f"rental-inbox → {url}   (files: {cfg_file.parent})", flush=True)
+    print(f"rental-inbox -> {url}   (files: {cfg_file.parent})", flush=True)
     print("press Ctrl+C to stop", flush=True)
     if sys.stdout.isatty() and not getattr(args, "no_browser", False):
         # tty only: never pops browsers from tests, CI, or the Mac app launcher
@@ -172,6 +172,11 @@ def _normalize_argv(argv: list[str]) -> list[str]:
 
 
 def main(argv=None) -> int:
+    if sys.stdout and hasattr(sys.stdout, "reconfigure"):
+        # Windows consoles default to cp1252 — a fancy character in a banner
+        # must never kill the server (v1.0.3 died on a U+2192 arrow; caught by
+        # the 3-OS install CI on release day).
+        sys.stdout.reconfigure(errors="replace")
     p = argparse.ArgumentParser(prog="rental-inbox",
                                 description="Your StreetEasy & Zillow alert emails + Craigslist, "
                                             "turned into one ranked, mapped apartment dashboard "

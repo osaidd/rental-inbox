@@ -226,3 +226,11 @@ def test_help_names_all_sources(capsys):
     out = capsys.readouterr().out
     for word in ("StreetEasy", "Zillow", "Craigslist"):
         assert word in out
+
+
+def test_cli_source_is_cp1252_safe():
+    """v1.0.3 died on Windows because a banner contained '→' and Windows
+    consoles default to cp1252. Keep every literal in this module encodable."""
+    import pathlib
+    src = pathlib.Path(cli.__file__).read_text(encoding="utf-8")
+    src.encode("cp1252")   # raises UnicodeEncodeError if a stray char returns

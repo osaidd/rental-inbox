@@ -40,7 +40,7 @@ def fetch(imap: Imap, sources=("streeteasy", "zillow"), password=None) -> list[t
     if not password:
         raise MailError(
             f"{PASS_ENV} is not set. Create a Gmail app password "
-            "(myaccount.google.com → Security → 2-Step Verification → App passwords), "
+            "(myaccount.google.com -> Security -> 2-Step Verification -> App passwords), "
             "then put it in your .env as RENTAL_INBOX_IMAP_PASS.")
     since = (date.today() - timedelta(days=imap.since_days)).strftime("%d-%b-%Y")
     try:
