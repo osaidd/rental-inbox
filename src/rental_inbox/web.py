@@ -524,9 +524,9 @@ def enrich(store: Store, limit: int = MAP_BATCH, gates=None) -> int:
     facts (PLUTO) for rows that lack them. Cached in the DB — each listing costs
     at most two external calls, once, ever. Returns rows still awaiting geocode."""
     for row in store.needs_geocode()[:limit]:
-        full = geocode_full(row["address"])
-        if not full and gates is not None and "J" in gates.borough_digits:
-            full = _jc_fallback(row)
+        jc_ish = (gates is not None and "J" in gates.borough_digits
+                  and JC_TEXT_RE.search(f"{row['address']} {row.get('neighborhood') or ''}"))
+        full = _jc_fallback(row) if jc_ish else geocode_full(row["address"])
         if full:
             store.set_coords(row["id"], full["lat"], full["lng"], full["bbl"])
             if not full["bbl"]:

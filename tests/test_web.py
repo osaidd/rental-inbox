@@ -571,3 +571,30 @@ def test_enrich_gates_without_j_never_triggers_jc_fallback(client, monkeypatch):
     row = [r for r in store.active() if r["id"] == rid][0]
     assert calls == []
     assert row["lat"] is None and row["geocode_tried"] == 1
+
+
+def test_enrich_jc_row_never_calls_geosearch(monkeypatch, tmp_path):
+    """A JC row on a street name that ALSO exists in NYC (Newark Ave, Staten
+    Island) must never be handed to GeoSearch -- that NYC-only service has a
+    real fuzzy match there, and a wrong-borough hit would poison coords/BBL.
+    Isolated store (not the `client` fixture) so the only row present is the
+    JC one -- the fixture's pre-seeded NYC row is not JC-ish and would still
+    legitimately reach geocode_full, which would make a strict
+    `geosearch_calls == []` assertion meaningless."""
+    from rental_inbox.geogates import GeoGates
+    from rental_inbox.models import Listing
+    store = Store(tmp_path / "listings.db")
+    store.add(Listing(url="", source="zillow", search_type="", price=2600,
+                      address="340 Newark Ave", neighborhood="Jersey City",
+                      beds=1, baths=1), "high")
+    rid = [r for r in store.needs_geocode() if r["address"] == "340 Newark Ave"][0]["id"]
+    geosearch_calls = []
+    monkeypatch.setattr(web, "geocode_full", lambda a, **k: geosearch_calls.append(a) or None)
+    monkeypatch.setattr(web, "census_geocode",
+                        lambda a: {"lat": 40.7229, "lng": -74.0466, "bbl": "", "label": ""})
+
+    web.enrich(store, gates=GeoGates(frozenset({"J"}), None))
+
+    assert geosearch_calls == []          # GeoSearch never consulted for the JC row
+    row = [r for r in store.active() if r["id"] == rid][0]
+    assert row["lat"] == 40.7229          # census answer written

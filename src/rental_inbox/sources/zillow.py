@@ -16,7 +16,7 @@ ZPID_RE = re.compile(r'(\d{6,})_zpid')
 PRICE_RE = re.compile(r'\$([\d,]+)\s*/\s*mo')
 BEDS_RE = re.compile(r'<b>([\d.]+)</b>&nbsp;<abbr title="bedrooms"')
 BATHS_RE = re.compile(r'<b>([\d.]+)</b>&nbsp;<abbr title="bathrooms"')
-ADDR_RE = re.compile(r'>\s*([^<>]{4,90}?,\s*New York,\s*NY[^<]{0,10})\s*<')
+ADDR_RE = re.compile(r'>\s*([^<>]{4,90}?,\s*(?:New York,\s*NY|Jersey City,\s*NJ)[^<]{0,10})\s*<')
 BROKER_RE = re.compile(r'Listing by:\s*([^<]+)')
 IMAGE_RE = re.compile(r'(https://photos\.zillowstatic\.com/[^"\s\\]+)')
 STUDIO_RE = re.compile(r'Studio', re.I)
@@ -34,7 +34,11 @@ def parse(html: str) -> list[Listing]:
         if zpid and zpid in seen:
             continue
         seen.add(zpid)
-        address = htmlmod.unescape(am.group(1)).split(", New York")[0].strip()
+        raw_addr = htmlmod.unescape(am.group(1))
+        if ", Jersey City" in raw_addr:
+            address, neighborhood = raw_addr.split(", Jersey City")[0].strip(), "Jersey City"
+        else:
+            address, neighborhood = raw_addr.split(", New York")[0].strip(), ""
         bm, bam = BEDS_RE.search(block), BATHS_RE.search(block)
         beds = float(bm.group(1)) if bm else (0.0 if STUDIO_RE.search(block) else None)
         km = BROKER_RE.search(block)
@@ -43,7 +47,7 @@ def parse(html: str) -> list[Listing]:
             url=f"https://www.zillow.com/homedetails/{zpid}_zpid/" if zpid else "",
             source="zillow", search_type="",
             price=int(pm.group(1).replace(",", "")),
-            address=address, neighborhood="",
+            address=address, neighborhood=neighborhood,
             beds=beds, baths=float(bam.group(1)) if bam else None,
             broker=htmlmod.unescape(km.group(1)).strip() if km else "",
             image_url=im.group(1) if im else "",

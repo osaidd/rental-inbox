@@ -28,3 +28,26 @@ def test_registry_and_empty_input():
     assert PARSERS["zillow"] is zillow.parse
     assert zillow.parse("") == []
     assert zillow.parse("<html>no cards</html>") == []
+
+
+def test_parses_jersey_city_card():
+    block = (
+        '<table class="mw504 w100p dmBorderGray500"><tr><td>'
+        '<h5>$2,600/mo</h5>'
+        '<b>1</b>&nbsp;<abbr title="bedrooms">bd</abbr> | '
+        '<b>1</b>&nbsp;<abbr title="bathrooms">ba</abbr>'
+        '<a href="https://www.zillow.com/homedetails/443322110_zpid/">'
+        '<span> 340 Newark Ave APT 2, Jersey City, NJ </span></a>'
+        'Listing by: JC Broker'
+        '</td></tr></table>')
+    out = zillow.parse(block)
+    assert len(out) == 1
+    assert out[0].address == "340 Newark Ave APT 2"
+    assert out[0].neighborhood == "Jersey City"
+    assert out[0].price == 2600
+
+
+def test_nyc_cards_unchanged():
+    out = zillow.parse(FIXTURE)
+    assert len(out) == 10
+    assert all(l.neighborhood == "" for l in out)
