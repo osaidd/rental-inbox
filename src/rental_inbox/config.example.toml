@@ -51,5 +51,6 @@ craigslist = true    # keyless scrape of Craigslist for your selected areas (pol
 rentcast = true      # only activates when RENTAL_INBOX_RENTCAST_KEY is in .env
                      # (free key: rentcast.io — 50 calls/mo; we pull once per day)
 new_per_check = 10   # scraped sources add at most this many NEW listings per
-                     # [[search]] per check, best-scored first (0 = unlimited). Keeps
-                     # the table digestible; known listings still get price updates.
+                     # [[search]] per side of the Hudson (NYC / Jersey City) per
+                     # check, best-scored first (0 = unlimited). Keeps the table
+                     # digestible; known listings still get price updates.

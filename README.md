@@ -101,7 +101,7 @@ flowchart LR
   D["your plugins<br/>~/rental-inbox/sources/"] --> P
   P["ingest pipeline<br/>dedupe · caps · geo gates · scoring"] --> S[("SQLite")]
   S --> W["FastAPI dashboard<br/>table · map · email digest"]
-  N["NYC open data<br/>GeoSearch · PLUTO · MTA"] -.-> S
+  N["Open data<br/>GeoSearch · Census · PLUTO · MTA+PATH"] -.-> S
 ```
 
 ## Features
@@ -123,7 +123,7 @@ flowchart LR
 - **Price tracking** — a re-sighting at a new price keeps the old one, shows a
   ↓ / ↑ badge, and re-scores the listing (a drop can promote it).
 - **Building and transit facts** on every row: elevator/walk-up/condo, floors,
-  year built, nearest subway station with walk minutes, distance from an
+  year built, nearest subway/PATH station with walk minutes, distance from an
   optional anchor address.
 - **Dense sortable table** with a live map strip, plus a full map view; filters
   for beds, priority, price, source and archived state; free-text search across

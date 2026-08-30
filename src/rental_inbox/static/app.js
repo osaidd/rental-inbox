@@ -758,7 +758,7 @@ function wizDelRow(i){
 function wizAreaText(){
   const d = WIZ.data;
   const names = d.boroughs.map(b => (WIZ_BOROS.find(x=>x[0]===b)||[b,b])[1]);
-  const area = names.length===5 ? "All of NYC" : names.length ? names.join(" + ") : "no area selected";
+  const area = (names.length===5 && !d.boroughs.includes("jersey_city")) ? "All of NYC" : names.length ? names.join(" + ") : "no area selected";
   return area + (d.bounds ? " + box" : "");
 }
 function wizGo(){

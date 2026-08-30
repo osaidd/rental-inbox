@@ -64,8 +64,8 @@ Tier matching is a case-insensitive substring test in both directions, so
 `"Chelsea"` catches both "Chelsea" and "West Chelsea"; a blank neighborhood is
 neither tier. Two conditions decide the rest:
 
-- **headroom** — the listing is no-fee, *or* priced at least $200 under its
-  search's `max_price`.
+- **headroom** — the listing is no-fee (and `no_fee_preferred` is on), *or*
+  it's priced at least $200 under its search's `max_price`.
 - **window** — available within ±21 days of `[hunt] move_in`. A missing or
   unparseable date always passes, and most alert emails carry no date at all.
 
@@ -74,9 +74,10 @@ window is MEDIUM, everything else is LOW.
 
 Two things the UI doesn't say. Tier 2 never consults headroom, so a tier-2
 listing rides on the date alone — and since unknown dates pass, that means
-MEDIUM in practice. And `no_fee_preferred` is written by the wizard and read
-back, but scoring never consults it either: a listing's own no-fee flag helps
-regardless, so turning the toggle off changes nothing today.
+MEDIUM in practice. And `no_fee_preferred` (on by default) is wired directly
+into headroom: with it on, a no-fee listing clears headroom on the no-fee flag
+alone, no price cushion needed; with it off, only the $200 price cushion
+counts, so a no-fee listing at full price gets no credit for being no-fee.
 
 ## Sources
 
@@ -93,9 +94,10 @@ dashboard's check, and is budgeted to once a day — `rental-inbox pull` never
 touches it.
 
 `new_per_check` caps how many **brand-new** listings each `[[search]]` may add
-per check, best-scored first — a per-row cap, not a total. Known listings are
-never capped, 0 means unlimited, and the cap covers scraped sources and
-plugins only; alert emails are never capped, since you asked for those.
+per check, best-scored first — capped per search *and* per side of the Hudson
+(NYC / Jersey City), not as one running total. Known listings are never capped,
+0 means unlimited, and the cap covers scraped sources and plugins only; alert
+emails are never capped, since you asked for those.
 
 Jersey City in particular: StreetEasy doesn't list New Jersey, so JC rows come
 from Zillow alerts and Craigslist (the NYC site's north-Jersey subarea,

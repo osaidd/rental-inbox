@@ -67,9 +67,9 @@ Listing rows
    ├─ hunt.score.priority()     deterministic high / medium / low
    │
    ├─ new_per_check cap         sort best-first, then store at most N BRAND-NEW
-   │                            rows per search bucket. Known rows are never
-   │                            capped — their re-sighting still updates price
-   │                            and last_seen.
+   │                            rows per search-and-side bucket. Known rows are
+   │                            never capped — their re-sighting still updates
+   │                            price and last_seen.
    │
    └─ store.add()               insert, or record the re-sighting
 ```
