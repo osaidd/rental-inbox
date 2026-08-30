@@ -1,6 +1,6 @@
 # 🏠 rental-inbox
 
-Your StreetEasy & Zillow alert emails + Craigslist, turned into one ranked, mapped NYC apartment dashboard.
+Your StreetEasy & Zillow alert emails + Craigslist, turned into one ranked, mapped apartment dashboard for NYC + Jersey City.
 
 [![tests](https://github.com/osaidd/rental-inbox/actions/workflows/test.yml/badge.svg)](https://github.com/osaidd/rental-inbox/actions/workflows/test.yml)
 [![PyPI](https://img.shields.io/pypi/v/rental-inbox.svg)](https://pypi.org/project/rental-inbox/)
@@ -37,9 +37,9 @@ dashboard at <http://127.0.0.1:8377>, and opens it in your browser by itself
 automatically).
 
 First run opens a four-step wizard: connect Gmail (skippable — Craigslist works
-without it), tick the boroughs you want and optionally drag a box on the map,
-build your searches as beds/baths/price rows, then hit **Start hunting** and it
-runs the first check.
+without it), tick the areas you want (the five boroughs + Jersey City) and
+optionally drag a box on the map, build your searches as beds/baths/price rows,
+then hit **Start hunting** and it runs the first check.
 
 Want to look around with fake data first?
 
@@ -70,7 +70,8 @@ whatever those alerts contain.
 
 **Craigslist is scraped directly, because it permits it.** It serves a static
 no-JS results page over plain HTTP. The fetch is one `urllib` GET per search
-per borough you've selected in the wizard, sequential, jittered 2–4s apart —
+per borough you've selected in the wizard (Jersey City rides the NYC site's
+New Jersey subarea, filtered to JC listings), sequential, jittered 2–4s apart —
 no browser, no concurrency (so more boroughs means a slower, but still polite,
 check). Search cards omit beds and baths, so the listing page is fetched once
 per kept listing (≤12 per check, 0.8s apart) to fill them in.
@@ -81,9 +82,9 @@ coordinates plus a BBL tax-lot id; the BBL goes to
 [PLUTO](https://data.cityofnewyork.us/resource/64uk-42ks.json) (keyless) for
 building class, floor count, unit count and year built — which is how a listing
 gets labelled *Elevator*, *Walk-up* or *Condo* when the ad never said. Nearest
-subway is pure local math over an MTA station list vendored in the package, so
-it costs no network call at all. Every result is cached in the database: one
-lookup per address, ever.
+transit is pure local math over a station list vendored in the package (MTA
+subway, plus the four JC-side PATH stops), so it costs no network call at all.
+Every result is cached in the database: one lookup per address, ever.
 
 **Nothing leaves your machine.** Listings live in SQLite at
 `~/rental-inbox/data/listings.db`. The server binds `127.0.0.1` only. The Gmail
@@ -112,8 +113,9 @@ flowchart LR
 - **Your searches are the filter** — each listing is filed under the first
   `[[search]]` row it fits (beds/baths/price); anything matching none is
   dropped, which narrows the platforms' own alerts further.
-- **Geography you draw** — borough checkboxes plus an optional rectangle on a
-  Leaflet map. Anything outside is auto-archived, and archives are restorable.
+- **Geography you draw** — area checkboxes (five boroughs + Jersey City) plus an
+  optional rectangle on a Leaflet map. Anything outside is auto-archived, and
+  archives are restorable.
 - **Dedupe by source + normalized address**, so one apartment repeated across a
   month of alert emails is a single row — email links are per-send tracker
   tokens, so the address has to be the key.
@@ -201,11 +203,14 @@ price, beds, baths, photo, broker and neighborhood, which is most of what a
 search card shows anyway.
 
 **Does it work outside NYC?**
-No. The enrichment is New York City open data (GeoSearch, PLUTO, MTA stations)
-and the geography gate is written in boroughs. The email parsers, dedupe and
-scoring are city-agnostic, so a port is a real possibility — PRs welcome. The
-built-in Craigslist scraper follows whichever NYC boroughs you select in the
-wizard (Manhattan only if you pick just Manhattan).
+NYC and Jersey City. JC is opt-in (tick it in the wizard) and honest about its
+data: StreetEasy doesn't list New Jersey, so JC rows come from your Zillow
+alerts and Craigslist; building facts (elevator/walk-up, floors, year built)
+come from NYC's PLUTO data, which stops at the Hudson, so those stay blank for
+JC; nearest-transit uses the JC PATH stations. Anywhere else: no — the
+enrichment is NYC open data. The email parsers, dedupe and scoring are
+city-agnostic, so a port is a real possibility — see
+[docs/superpowers/specs/2026-08-30-city-port-design.md](docs/superpowers/specs/2026-08-30-city-port-design.md). PRs welcome.
 
 **Does it work with non-Gmail mail?**
 Not in v1. Mail search uses Gmail's `X-GM-RAW` extension (so it also finds
@@ -238,6 +243,7 @@ uv run rental-inbox serve
 Point a dev run at a scratch data folder with `RENTAL_INBOX_HOME=/tmp/ri-dev`
 (or `--config /path/to/config.toml`) so it never touches your real one.
 
+- Make it yours (searches, areas, scoring, plugins): [docs/customize.md](docs/customize.md)
 - Internals and module map: [ARCHITECTURE.md](ARCHITECTURE.md)
 - Writing a source plugin: [docs/plugins.md](docs/plugins.md)
 - Contributing: [CONTRIBUTING.md](CONTRIBUTING.md)
