@@ -1,8 +1,9 @@
 [project]
 name = "rental-inbox"
-version = "1.0.5"
+version = "1.0.6"
 description = "Your StreetEasy & Zillow alert emails + Craigslist, turned into one ranked, mapped apartment dashboard for NYC + Jersey City"
 requires-python = ">=3.11"
+readme = "README.md"
 license = { text = "MIT" }
 keywords = ["nyc", "apartments", "streeteasy", "zillow", "craigslist", "rental"]
 classifiers = [
